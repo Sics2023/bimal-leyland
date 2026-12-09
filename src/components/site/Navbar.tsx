@@ -102,14 +102,7 @@ export function Navbar() {
                   </Link>
                 </div>
               ) : (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className={cn(
-                    navCls(solid, isActive(item.to)),
-                    item.to === "/" && "hidden 2xl:inline-flex",
-                  )}
-                >
+                <Link key={item.label} to={item.to} className={navCls(solid, isActive(item.to))}>
                   {item.label}
                 </Link>
               ),

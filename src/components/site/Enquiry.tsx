@@ -13,6 +13,7 @@ const KINDS: EnquiryKind[] = [
   "Book a test drive",
   "Finance enquiry",
   "Book a service",
+  "Pick-up & drop service",
   "Exchange / used vehicle",
   "Insurance enquiry",
   "Genuine parts enquiry",
@@ -54,6 +55,9 @@ export function EnquiryForm({
       Mobile: String(f.get("phone") || ""),
       Location: String(f.get("city") || ""),
       Vehicle: vehicle,
+      "Registration no.": String(f.get("reg") || ""),
+      "Pick-up address": String(f.get("address") || ""),
+      "Preferred date": String(f.get("date") || ""),
       Message: String(f.get("message") || ""),
     });
     setSent(true);
@@ -117,6 +121,28 @@ export function EnquiryForm({
             ))}
           </select>
         </label>
+        {kind === "Pick-up & drop service" && (
+          <>
+            <label className={cn("block", !compact && "sm:col-span-2")}>
+              <span className={label}>Pick-up address *</span>
+              <input
+                name="address"
+                required
+                autoComplete="street-address"
+                placeholder="Yard, site or office address"
+                className={fieldCls}
+              />
+            </label>
+            <label className="block">
+              <span className={label}>Registration no.</span>
+              <input name="reg" placeholder="e.g. AS 01 AB 1234" className={fieldCls} />
+            </label>
+            <label className="block">
+              <span className={label}>Preferred date</span>
+              <input name="date" type="date" className={fieldCls} />
+            </label>
+          </>
+        )}
         <label className={cn("block", !compact && "sm:col-span-2")}>
           <span className={label}>City / town</span>
           <input

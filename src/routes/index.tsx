@@ -13,9 +13,12 @@ import {
   Handshake,
   Headphones,
   Landmark,
+  LifeBuoy,
   Package,
+  ReceiptText,
   ShieldCheck,
   Sparkles,
+  Timer,
   Truck,
   Users,
   Wrench,
@@ -34,7 +37,8 @@ import {
   type SegmentKey,
 } from "@/lib/vehicles";
 import { openEnquiry, openAssistant } from "@/lib/events";
-import { HOME_FAQS, IMG } from "@/data/content";
+import { HOME_FAQS, IMG, TEAM_PHOTOS, WORKSHOP_PHOTO } from "@/data/content";
+import { Lightbox } from "@/components/site/Lightbox";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, IconTile, SectionHeading, VehicleCard, btn } from "@/components/site/kit";
 import { AfterSales, FaqSection, FindUs, Reviews, VideoStories } from "@/components/site/sections";
@@ -58,14 +62,15 @@ function Home() {
       <Hero />
       <TrustStrip />
       <RangeBySegment />
-      <Featured />
       <WhyBimal />
+      <Team />
+      <Featured />
+      <ServiceEdge />
       <Legacy />
       <AdvisorTeaser />
       <VideoStories />
       <Reviews />
       <AfterSales />
-      <Team />
       <FaqSection faqs={HOME_FAQS} title="No question is too small — we're here to help." />
       <FindUs />
     </main>
@@ -635,56 +640,305 @@ function AdvisorTeaser() {
   );
 }
 
-/* ───────────────────────── TEAM ───────────────────────── */
 function Team() {
-  // ⚠ PLACEHOLDER: no team photos yet -- swap these cards for real people when the client sends them.
+  const [open, setOpen] = useState<number | null>(null);
   const desks = [
     {
       icon: Truck,
       title: "Product experts",
-      text: "Help you pick the right model, body and variant for your work.",
+      text: "The right model, body and variant for your work.",
     },
     {
       icon: Banknote,
       title: "Finance desk",
-      text: "Loan options, documentation and quick approvals with partner lenders.",
+      text: "Loan options and quick approvals with partner lenders.",
     },
     {
       icon: Wrench,
       title: "Service advisors",
-      text: "Your single point of contact for every service and repair.",
+      text: "One point of contact for every service and repair.",
     },
     {
       icon: Package,
       title: "Parts counter",
-      text: "Genuine LEYPARTS in stock, and fast ordering for the rest.",
+      text: "Genuine LEYPARTS in stock, fast ordering for the rest.",
     },
   ];
   return (
     <section id="team" className="relative overflow-hidden bg-white py-20 md:py-28">
-      <div className="container-x">
-        <SectionHeading
-          center
-          eyebrow="Our people"
-          title="The team behind every delivery."
-          sub="Trained by Ashok Leyland, grounded in the Bimal way of looking after customers."
-        />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {desks.map((d, k) => (
-            <Reveal
-              key={d.title}
-              delay={k * 80}
-              className="group rounded-3xl border border-border bg-background p-7 transition hover:-translate-y-1 hover:bg-white hover:shadow-lift"
+      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-brand-100/70 blur-3xl" />
+      <div className="container-x relative">
+        <Reveal className="max-w-3xl">
+          <Eyebrow>Our people</Eyebrow>
+          <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.08] md:text-[2.75rem]">
+            The people behind <span className="text-gradient">every delivery.</span>
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <TeamPhotoStack onOpen={setOpen} />
+          </Reveal>
+
+          <Reveal delay={100}>
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+              Since {SITE.group.since}, the {SITE.group.name} has grown by keeping good people and
+              looking after customers the same way, year after year. At {SITE.name}, that same
+              family of{" "}
+              <span className="font-semibold text-foreground">
+                sales consultants, Ashok Leyland-trained technicians, finance and parts specialists
+              </span>{" "}
+              works as one team around your business.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+              It's not just a showroom staff — it's the people who pick up the phone at 10 pm when a
+              truck is stuck on the highway, and who still know your name at your next purchase.
+            </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {desks.map((d) => (
+                <div
+                  key={d.title}
+                  className="group flex gap-4 rounded-2xl border border-border bg-background p-4 transition hover:border-primary/40 hover:bg-white hover:shadow-soft"
+                >
+                  <IconTile
+                    icon={d.icon}
+                    className="h-11 w-11 transition group-hover:bg-primary group-hover:text-white"
+                  />
+                  <div>
+                    <p className="font-display text-sm font-semibold">{d.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{d.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+      <Lightbox
+        images={TEAM_PHOTOS.map((p) => p.src)}
+        index={open}
+        onClose={() => setOpen(null)}
+        onIndex={setOpen}
+        alt={`${SITE.name} team`}
+      />
+    </section>
+  );
+}
+
+/**
+ * Card-swap photo stack (same idea as the Bimal Maruti team section). Pure CSS transitions -- no animation library --
+ * so the photos can never get stuck invisible. The front card lifts away every few seconds and goes to the back.
+ */
+function TeamPhotoStack({ onOpen }: { onOpen: (i: number) => void }) {
+  const n = TEAM_PHOTOS.length;
+  const [top, setTop] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const busy = useRef(false);
+
+  const goTo = (target: number) => {
+    if (busy.current || target === top) return;
+    busy.current = true;
+    setLeaving(top);
+    window.setTimeout(() => {
+      setTop(target);
+      setLeaving(null);
+      busy.current = false;
+    }, 550);
+  };
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(() => goTo((top + 1) % n), 3800);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [top, paused, n]);
+
+  return (
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div
+        className="relative mx-auto h-[250px] w-full max-w-[560px] sm:h-[340px] md:h-[400px] lg:h-[440px]"
+        style={{ perspective: "1400px" }}
+      >
+        {TEAM_PHOTOS.map((p, i) => {
+          const pos = (i - top + n) % n; // 0 = front
+          const isLeaving = leaving === i;
+          const isTop = pos === 0 && !isLeaving;
+          return (
+            <button
+              key={p.src}
+              type="button"
+              disabled={!isTop}
+              aria-label={isTop ? `View photo: ${p.caption}` : undefined}
+              aria-hidden={!isTop}
+              onClick={() => isTop && onOpen(i)}
+              className="absolute inset-x-0 top-0 mx-auto block aspect-[4/3] w-[88%] origin-bottom overflow-hidden rounded-[1.75rem] border-4 border-white bg-navy shadow-lift transition-[transform,opacity] duration-[550ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
+              style={{
+                zIndex: isLeaving ? 40 : 30 - pos,
+                opacity: isLeaving ? 0 : 1 - pos * 0.18,
+                transform: isLeaving
+                  ? "translateY(-38%) rotateX(22deg) scale(0.94)"
+                  : `translateY(${pos * 16}px) scale(${1 - pos * 0.05})`,
+              }}
             >
-              <IconTile
-                icon={d.icon}
-                className="transition group-hover:bg-primary group-hover:text-white"
+              <img
+                src={p.src}
+                alt={`${SITE.name} — ${p.caption} (demo photo)`}
+                loading="lazy"
+                className="h-full w-full object-cover"
               />
-              <p className="mt-6 font-display text-lg font-semibold">{d.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
+              <span className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
+              {pos === 0 && (
+                <span className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-3 rounded-xl bg-white/95 px-4 py-2.5 text-left shadow-lift">
+                    <span className="font-display text-lg font-semibold text-primary">
+                      {p.caption}
+                    </span>
+                  </span>
+                  <span className="hidden rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white ring-1 ring-white/30 backdrop-blur sm:inline">
+                    Trained by Ashok Leyland
+                  </span>
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-8 flex items-center justify-center gap-2">
+        {TEAM_PHOTOS.map((p, i) => (
+          <button
+            key={p.src}
+            type="button"
+            aria-label={`Show ${p.caption}`}
+            onClick={() => goTo(i)}
+            className={cn(
+              "h-1.5 rounded-full transition-all",
+              i === top ? "w-8 bg-primary" : "w-3 bg-border hover:bg-primary/40",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── SERVICE EDGE ───────────────────────── */
+function ServiceEdge() {
+  const usps = [
+    {
+      icon: LifeBuoy,
+      title: "24×7 roadside help",
+      text: `Ashok Leyland helpline ${SITE.alHelpline}, day or night.`,
+    },
+    {
+      icon: Truck,
+      title: "Pick-up & drop",
+      text: "We collect the vehicle from your yard and bring it back serviced.",
+    },
+    {
+      icon: Timer,
+      title: "Express service",
+      text: "Quick turnaround on routine jobs — back on the route sooner.",
+    },
+    {
+      icon: BadgeCheck,
+      title: "AL-trained technicians",
+      text: "Diagnostics and repairs done the way the manufacturer intends.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Genuine LEYPARTS",
+      text: "Original parts and approved oils that protect your warranty.",
+    },
+    {
+      icon: ReceiptText,
+      title: "Estimate before work",
+      text: "Every job and charge explained and approved by you first.",
+    },
+    {
+      icon: Building2,
+      title: "Fleet & at-site support",
+      text: "AMC plans and technicians at your site for larger fleets.",
+    },
+    {
+      icon: Headphones,
+      title: "One service advisor",
+      text: "A single person who tracks your vehicle from entry to delivery.",
+    },
+  ];
+  return (
+    <section
+      id="service-edge"
+      className="relative isolate overflow-hidden bg-navy py-20 text-white md:py-28"
+    >
+      <img
+        src={WORKSHOP_PHOTO}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/95 to-[#0a2a6b]/90" />
+      <div className="bg-grid-dark mask-radial absolute inset-0 -z-10 opacity-50" />
+      <div className="absolute -right-32 top-10 -z-10 h-[460px] w-[460px] rounded-full bg-primary/40 blur-[120px]" />
+      <div className="container-x grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+        <Reveal>
+          <Eyebrow light>Service that keeps you earning</Eyebrow>
+          <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.08] md:text-[2.75rem]">
+            Every hour off the road costs you. <span className="text-sky">We cut it short.</span>
+          </h2>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/70 md:text-lg">
+            An authorised Ashok Leyland workshop built around one goal — your uptime. From a quick
+            oil change to a full aggregate overhaul, we get your vehicle back to work fast.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button onClick={() => openEnquiry({ kind: "Book a service" })} className={btn.primary}>
+              <Wrench className="h-4 w-4" /> Book a service
+            </button>
+            <button
+              onClick={() => openEnquiry({ kind: "Pick-up & drop service" })}
+              className={btn.glass}
+            >
+              <Truck className="h-4 w-4" /> Request pick-up
+            </button>
+          </div>
+          <a
+            href={`tel:${SITE.alHelpline.replace(/\s/g, "")}`}
+            className="mt-8 flex max-w-sm items-center gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/15 transition hover:bg-white/10"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky/15 text-sky">
+              <LifeBuoy className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">
+                Breakdown? Call 24×7
+              </span>
+              <span className="font-display text-xl font-semibold">{SITE.alHelpline}</span>
+            </span>
+          </a>
+        </Reveal>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {usps.map((u, k) => (
+            <Reveal key={u.title} delay={(k % 2) * 80}>
+              <div className="group flex h-full gap-4 rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/[0.08] hover:ring-sky/40">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-sky text-white shadow-glow">
+                  <u.icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="font-display font-semibold">{u.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white/60">{u.text}</p>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>
+      </div>
+      <div className="container-x mt-12">
+        <Link
+          to="/service"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-sky hover:text-white"
+        >
+          Explore our service centre <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

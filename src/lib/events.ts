@@ -6,6 +6,7 @@ export type EnquiryKind =
   | "Book a test drive"
   | "Get a quote"
   | "Book a service"
+  | "Pick-up & drop service"
   | "Finance enquiry"
   | "General enquiry"
   | "Exchange / used vehicle"

@@ -195,3 +195,16 @@ export const POSTS = [
     ],
   },
 ];
+
+/**
+ * ⚠ DEMO PHOTOS (free Unsplash stock) for the homepage team section and the service sections.
+ * Replace with real photos of the Bimal Leyland team, showroom and workshop when the client sends them.
+ */
+const DEMO = (id: string) => `https://images.unsplash.com/${id}?w=1200&q=75&auto=format&fit=crop`;
+export const TEAM_PHOTOS = [
+  { src: DEMO("photo-1600880292203-757bb62b4baf"), caption: "Sales consultants" },
+  { src: DEMO("photo-1625047509248-ec889cbff17f"), caption: "Workshop technicians" },
+  { src: DEMO("photo-1521737604893-d14cc237f11d"), caption: "Customer care" },
+  { src: DEMO("photo-1552664730-d307ca884978"), caption: "Finance & parts desk" },
+];
+export const WORKSHOP_PHOTO = DEMO("photo-1530046339160-ce3e530c7d2f");
