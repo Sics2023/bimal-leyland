@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Bimal Leyland design system.
+ * Bright, airy base (cool white) + Ashok Leyland blue as the brand colour, a sky-cyan accent for highlights and
+ * gradients, and a deep navy for the few dark "premium" panels. Display type: Sora. Body: Manrope.
+ */
+@theme inline {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-sky: var(--sky);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+}
+
+:root {
+  --radius: 1rem;
+  --background: #f6f8fc;
+  --foreground: #0b1530;
+  --card: #ffffff;
+  --card-foreground: #0b1530;
+  --popover: #ffffff;
+  --popover-foreground: #0b1530;
+  --primary: #0052d9; /* Leyland blue: 6:1 under white text (WCAG AA) */
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1fe;
+  --secondary-foreground: #0b1530;
+  --muted: #eef2f8;
+  --muted-foreground: #55617a;
+  --accent: #e6f3ff;
+  --accent-foreground: #003c9e;
+  --destructive: #d92d20;
+  --border: #e2e8f2;
+  --input: #d7deea;
+  --ring: #0052d9;
+  --navy: #061634;
+  --navy-foreground: #f2f6ff;
+  --sky: #18a4f5;
+  --brand-50: #f0f6ff;
+  --brand-100: #dbe8ff;
+  --gradient-brand: linear-gradient(120deg, #0047c2 0%, #0b6bff 55%, #18a4f5 100%);
+  --shadow-soft: 0 1px 2px rgb(11 21 48 / 0.04), 0 12px 32px -12px rgb(11 21 48 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 21 48 / 0.04), 0 28px 60px -24px rgb(0 61 170 / 0.35);
+  --shadow-glow: 0 18px 40px -14px rgb(0 82 217 / 0.55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: #0052d9;
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .bg-brand-gradient {
+    background-image: var(--gradient-brand);
+  }
+  .text-gradient {
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  /* faint engineering grid used behind light sections */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(11 21 48 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 21 48 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee {
+    animation: marquee 42s linear infinite;
+  }
+  .ken-burns {
+    animation: ken-burns 14s ease-out both;
+  }
+}
+
+/* Scroll reveal. Content is only hidden once JS has marked the document (html.js-reveal), so without JS -- or if
+   anything fails -- everything stays visible. A timer in the root reveals whatever is still hidden after 2.5 s. */
+html.js-reveal [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(26px);
+}
+[data-reveal] {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal [data-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee,
+  .ken-burns {
+    animation: none;
+  }
+}
+
+.hero-progress.is-running {
+  animation: hero-progress linear forwards;
+}
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}

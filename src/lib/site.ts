@@ -1,0 +1,70 @@
+// One place for the dealership's own details. Everything the site shows about Bimal Leyland (name, numbers, address,
+// hours, social links) comes from here.
+//
+// ⚠ PLACEHOLDERS: the sales phone, WhatsApp number, email, street address and map pin below are NOT final -- the client
+// has not shared them yet. Replace them here before launch; every page picks the change up automatically.
+// The Ashok Leyland 24x7 helpline (1800 266 3340) is Ashok Leyland's real toll-free number.
+
+export const SITE = {
+  name: "Bimal Leyland",
+  legalName: "Bimal Leyland",
+  tagline: "Authorised Ashok Leyland Dealer",
+  region: "Guwahati · Assam",
+  url: "https://www.bimalleyland.com", // placeholder domain
+  description:
+    "Bimal Leyland is the authorised Ashok Leyland dealership in Assam, from the Bimal group. Trucks, tippers, buses and light commercial vehicles — sales, service, genuine parts and finance under one roof.",
+  /** PLACEHOLDER — client to confirm */
+  phone: "+91 90000 00000",
+  /** PLACEHOLDER — digits only, with country code */
+  whatsapp: "919000000000",
+  /** PLACEHOLDER — client to confirm */
+  email: "sales@bimalleyland.com",
+  /** PLACEHOLDER — client to confirm */
+  address: {
+    line1: "Bimal Leyland Showroom & Workshop",
+    line2: "NH-27, Guwahati",
+    city: "Guwahati",
+    state: "Assam",
+    pin: "781000",
+  },
+  /** PLACEHOLDER — map search used by the "Find us" map until the exact pin is known */
+  mapQuery: "Guwahati, Assam",
+  hours: [
+    { days: "Monday – Saturday", time: "9:30 AM – 7:00 PM" },
+    { days: "Sunday", time: "Workshop on call" },
+  ],
+  alHelpline: "1800 266 3340",
+  group: { name: "Bimal group", since: 1984 },
+  social: {
+    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/",
+    youtube: "https://www.youtube.com/",
+    linkedin: "https://www.linkedin.com/",
+  },
+} as const;
+
+export const telHref = (n: string = SITE.phone) => `tel:${n.replace(/[^\d+]/g, "")}`;
+
+export function waHref(
+  message = `Hi ${SITE.name}, I'd like to know more about Ashok Leyland vehicles.`,
+) {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/** Opens WhatsApp with a filled-in enquiry. Every form on the site ends here until a lead inbox is connected. */
+export function sendWhatsAppLead(title: string, fields: Record<string, string | undefined>) {
+  const lines = Object.entries(fields)
+    .filter(([, v]) => v && String(v).trim())
+    .map(([k, v]) => `${k}: ${String(v).trim()}`);
+  const msg = [`*${title}* — via ${SITE.name} website`, ...lines].join("\n");
+  if (typeof window !== "undefined") window.open(waHref(msg), "_blank", "noopener,noreferrer");
+}
+
+/** Lakh -> "₹ 9.81 L" */
+export const formatLakh = (n: number | null | undefined) =>
+  n == null
+    ? "Price on request"
+    : `₹ ${n.toLocaleString("en-IN", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} L`;
+
+export const fmtDate = (d: string) =>
+  new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
