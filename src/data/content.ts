@@ -1,5 +1,7 @@
 // Site copy that is ours (not Ashok Leyland's). ⚠ Testimonials and the team are PLACEHOLDERS until the client sends real
 // ones. The YouTube videos are official Ashok Leyland customer/product videos used as stand-ins.
+import { FEATURES } from "@/lib/site";
+
 const AL = "https://www.ashokleyland.com/backend/wp-content/uploads/";
 
 export const IMG = {
@@ -62,7 +64,7 @@ export const TESTIMONIALS = [
     vehicle: "BOSS 1415",
     rating: 5,
     quote:
-      "We added three BOSS trucks this year. Fast paperwork, a fair exchange value on our old truck and a workshop that actually picks up the phone.",
+      "We added three BOSS trucks this year. Fast paperwork, flexible finance and a workshop that actually picks up the phone.",
   },
   {
     name: "Pranjal Bora",
@@ -107,10 +109,14 @@ export const HOME_FAQS = [
     q: "Do you help with vehicle finance?",
     a: "Yes. We work with leading banks and NBFCs for commercial vehicle loans, with flexible tenures and down payments. Funding depends on the lender's approval of your profile.",
   },
-  {
-    q: "Can I exchange my old commercial vehicle?",
-    a: "Yes. Bring your current vehicle for a free evaluation; we'll adjust its value against your new Ashok Leyland.",
-  },
+  ...(FEATURES.preOwned
+    ? [
+        {
+          q: "Can I exchange my old commercial vehicle?",
+          a: "Yes. Bring your current vehicle for a free evaluation; we'll adjust its value against your new Ashok Leyland.",
+        },
+      ]
+    : []),
   {
     q: "What if my vehicle breaks down on the road?",
     a: "Call the Ashok Leyland 24×7 toll-free helpline 1800 266 3340. AL Quick Response aims to reach the breakdown location within 4 hours. You can also call our workshop directly.",

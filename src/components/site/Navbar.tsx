@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { SITE, formatLakh, telHref } from "@/lib/site";
+import { FEATURES, SITE, formatLakh, telHref } from "@/lib/site";
 import {
   CATEGORIES,
   SEGMENTS,
@@ -15,7 +15,7 @@ import {
 import { openEnquiry } from "@/lib/events";
 import { Logo } from "@/components/site/kit";
 
-export const NAV = [
+const ALL_NAV = [
   { label: "Home", to: "/" },
   { label: "Vehicles", to: "/vehicles", mega: true },
   { label: "Service", to: "/service" },
@@ -26,6 +26,7 @@ export const NAV = [
   { label: "Testimonials", to: "/testimonials" },
   { label: "Blog", to: "/blog" },
 ] as const;
+export const NAV = ALL_NAV.filter((n) => FEATURES.preOwned || n.to !== "/used-vehicles");
 
 export const MORE = [
   { label: "About Us", to: "/about", note: "Our story & the Bimal group" },

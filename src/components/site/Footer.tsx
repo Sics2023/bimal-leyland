@@ -10,7 +10,7 @@ import {
   Phone,
   Youtube,
 } from "lucide-react";
-import { SITE, telHref } from "@/lib/site";
+import { FEATURES, SITE, telHref } from "@/lib/site";
 import { SEGMENTS } from "@/lib/vehicles";
 import { openEnquiry } from "@/lib/events";
 import { Logo } from "@/components/site/kit";
@@ -22,7 +22,7 @@ const COLS = [
       ...SEGMENTS.map((s) => ({ label: s.label, to: s.path })),
       { label: "All vehicles", to: "/vehicles" },
       { label: "Vehicle Advisor", to: "/vehicle-advisor" },
-      { label: "Pre-owned & exchange", to: "/used-vehicles" },
+      ...(FEATURES.preOwned ? [{ label: "Pre-owned & exchange", to: "/used-vehicles" }] : []),
     ],
   },
   {

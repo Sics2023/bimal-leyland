@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import {
   BadgeIndianRupee,
   CalendarCheck,
@@ -10,6 +10,7 @@ import {
   Truck,
 } from "lucide-react";
 import { pageMeta, faqJsonLd } from "@/lib/seo";
+import { FEATURES } from "@/lib/site";
 import { openEnquiry } from "@/lib/events";
 import { IMG } from "@/data/content";
 import { PageHero, btn } from "@/components/site/kit";
@@ -38,6 +39,10 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/used-vehicles")({
+  // Hidden while FEATURES.preOwned is off: the page answers "not found".
+  beforeLoad: () => {
+    if (!FEATURES.preOwned) throw notFound();
+  },
   head: () => ({
     meta: pageMeta(
       "Exchange & Pre-owned Commercial Vehicles",

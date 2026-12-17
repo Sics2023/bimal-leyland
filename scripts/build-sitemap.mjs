@@ -24,7 +24,7 @@ const pages = [
   ["/service", "0.8"],
   ["/genuine-parts", "0.7"],
   ["/insurance", "0.6"],
-  ["/used-vehicles", "0.6"],
+  ...(/preOwned:\s*true/.test(site) ? [["/used-vehicles", "0.6"]] : []),
   ["/testimonials", "0.5"],
   ["/about", "0.6"],
   ["/contact", "0.8"],

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { SITE, telHref } from "@/lib/site";
+import { FEATURES, SITE, telHref } from "@/lib/site";
 import { openAssistant, openEnquiry } from "@/lib/events";
 import { IMG, TESTIMONIALS, VIDEOS } from "@/data/content";
 import { Reveal } from "@/components/site/Reveal";
@@ -337,7 +337,7 @@ export function FindUs() {
 }
 
 /* ───────────── After-sales bento ───────────── */
-export const AFTERSALES = [
+const ALL_AFTERSALES = [
   {
     title: "Authorised service",
     text: "Trained technicians, the right tools and AL-specified service schedules.",
@@ -375,6 +375,21 @@ export const AFTERSALES = [
     img: IMG.avtrSunset,
   },
 ];
+export const AFTERSALES = ALL_AFTERSALES.filter(
+  (a) => FEATURES.preOwned || a.to !== "/used-vehicles",
+);
+// Bento widths (out of 6 columns) for 6 tiles, or 5 while pre-owned is hidden.
+const SPANS =
+  AFTERSALES.length === 6
+    ? [
+        "md:col-span-4",
+        "md:col-span-2",
+        "md:col-span-2",
+        "md:col-span-4",
+        "md:col-span-3",
+        "md:col-span-3",
+      ]
+    : ["md:col-span-4", "md:col-span-2", "md:col-span-2", "md:col-span-4", "md:col-span-6"];
 
 export function AfterSales() {
   return (
@@ -387,20 +402,7 @@ export function AfterSales() {
         />
         <div className="mt-12 grid auto-rows-[260px] gap-4 md:grid-cols-6">
           {AFTERSALES.map((a, i) => (
-            <Reveal
-              key={a.title}
-              delay={(i % 3) * 80}
-              className={
-                [
-                  "md:col-span-4",
-                  "md:col-span-2",
-                  "md:col-span-2",
-                  "md:col-span-4",
-                  "md:col-span-3",
-                  "md:col-span-3",
-                ][i]
-              }
-            >
+            <Reveal key={a.title} delay={(i % 3) * 80} className={SPANS[i]}>
               <Link
                 to={a.to}
                 className="group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-navy p-6 text-white"

@@ -43,6 +43,15 @@ export const SITE = {
   },
 } as const;
 
+/**
+ * Site sections that can be switched off until the dealership offers them. Switching one back on (true) brings back
+ * its page, menu/footer links, homepage tile, FAQ, form option and assistant answer -- nothing else to change.
+ */
+export const FEATURES: { preOwned: boolean } = {
+  /** Pre-owned vehicles & exchange (/used-vehicles) -- OFF until the client offers this service (2026-12-17). */
+  preOwned: false,
+};
+
 export const telHref = (n: string = SITE.phone) => `tel:${n.replace(/[^\d+]/g, "")}`;
 
 export function waHref(

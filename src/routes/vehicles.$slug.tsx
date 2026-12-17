@@ -859,7 +859,7 @@ function Finance({ v }: { v: Vehicle }) {
           >
             <p className="font-display text-2xl font-semibold">Enquire about the {v.name}</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Price, test drive, finance or exchange — one form, quick reply.
+              Price, test drive or finance — one form, quick reply.
             </p>
             <div className="mt-6">
               <EnquiryForm defaultVehicle={v.name} compact />

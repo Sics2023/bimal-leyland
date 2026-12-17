@@ -1,7 +1,7 @@
 // "Ask us anything" -- the answer engine. It runs in the browser on the site's own data (the Ashok Leyland catalogue in
 // src/data/vehicles.json + the dealership details in site.ts), so it never invents a number, price or contact.
 // When a server-side AI is connected later, replace answer() with a call to it and keep this as the offline fallback.
-import { SITE, formatLakh } from "@/lib/site";
+import { FEATURES, SITE, formatLakh } from "@/lib/site";
 import { CATEGORIES, VEHICLES, specValue, type CategoryKey, type Vehicle } from "@/lib/vehicles";
 
 export type AssistantAction = {
@@ -169,11 +169,18 @@ export function answer(raw: string): AssistantReply {
 
   if (/used|old vehicle|second hand|pre owned|exchange|resale|sell my/.test(q))
     return {
-      text: "Yes — bring your current vehicle for a fair evaluation. You can exchange it against a new Ashok Leyland or buy a checked pre-owned one.",
-      actions: [
-        { label: "Pre-owned & exchange", kind: "link", value: "/used-vehicles" },
-        { label: "Get my vehicle valued", kind: "enquiry", value: "Exchange / used vehicle" },
-      ],
+      text: FEATURES.preOwned
+        ? "Yes — bring your current vehicle for a fair evaluation. You can exchange it against a new Ashok Leyland or buy a checked pre-owned one."
+        : "We don't offer pre-owned vehicles or exchange at the moment. Our team can help you with a new Ashok Leyland and finance.",
+      actions: FEATURES.preOwned
+        ? [
+            { label: "Pre-owned & exchange", kind: "link", value: "/used-vehicles" },
+            { label: "Get my vehicle valued", kind: "enquiry", value: "Exchange / used vehicle" },
+          ]
+        : [
+            { label: "Get the on-road price", kind: "enquiry", value: "Get a quote" },
+            { label: "WhatsApp us", kind: "whatsapp" },
+          ],
     };
 
   const vs = findVehicles(raw);

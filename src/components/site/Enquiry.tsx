@@ -2,13 +2,13 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Phone, Send, ShieldCheck, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { SITE, sendWhatsAppLead, telHref } from "@/lib/site";
+import { FEATURES, SITE, sendWhatsAppLead, telHref } from "@/lib/site";
 import { VEHICLES, CATEGORIES } from "@/lib/vehicles";
 import { ENQUIRY_EVENT, type EnquiryKind } from "@/lib/events";
 import { btn } from "@/components/site/kit";
 import { WhatsAppIcon } from "@/components/site/icons";
 
-const KINDS: EnquiryKind[] = [
+const ALL_KINDS: EnquiryKind[] = [
   "Get a quote",
   "Book a test drive",
   "Finance enquiry",
@@ -19,6 +19,7 @@ const KINDS: EnquiryKind[] = [
   "Genuine parts enquiry",
   "General enquiry",
 ];
+const KINDS = ALL_KINDS.filter((k) => FEATURES.preOwned || k !== "Exchange / used vehicle");
 
 export const fieldCls =
   "w-full rounded-xl border border-input bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10";
