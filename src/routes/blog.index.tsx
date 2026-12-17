@@ -10,8 +10,8 @@ export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: pageMeta(
       "Blog — Commercial Vehicle Guides & Tips",
-      "Buying guides, finance explainers and maintenance tips for truck, bus and pick-up owners, from Bimal Leyland.",
-      IMG.pickupSunset,
+      "Buying guides, finance explainers and maintenance tips for truck, tipper and bus owners, from Bimal Auto Commercial Private Limited.",
+      IMG.heroTruckAlt,
     ),
   }),
   component: Blog,
@@ -29,7 +29,7 @@ function Blog() {
           </>
         }
         sub="Practical advice on buying, financing and running commercial vehicles."
-        image={IMG.pickupSunset}
+        image={IMG.heroTruckAlt}
         crumbs={[{ label: "Blog" }]}
       />
       <section className="bg-background py-14 md:py-20">

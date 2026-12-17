@@ -11,9 +11,9 @@ import { answer, type AssistantAction, type AssistantReply } from "@/lib/assista
 type Msg = { role: "user" | "bot"; reply?: AssistantReply; text?: string };
 
 const STARTERS = [
-  "Best pick-up under 10 lakh",
-  "Compare Bada Dost i4 vs Bada Dost i5",
-  "Payload of Partner 6 Tyre",
+  "ICV truck under 25 lakh",
+  "Compare BOSS vs ecomet STAR",
+  "Payload of the 10x2 tipper",
   "Which bus is good for a school?",
 ];
 
@@ -148,7 +148,7 @@ export function Assistant() {
               className="flex-1 space-y-4 overflow-y-auto bg-background px-4 py-5"
             >
               <BotBubble>
-                Hi! I can help you choose a truck, bus or pick-up, check prices and specs, compare
+                Hi! I can help you choose a truck, tipper or bus, check prices and specs, compare
                 models, or book a test drive or service. What are you looking for?
               </BotBubble>
               {msgs.length === 0 && (

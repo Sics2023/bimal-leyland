@@ -11,8 +11,8 @@ import { Lightbox } from "@/components/site/Lightbox";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: pageMeta(
-      "Gallery — Ashok Leyland Trucks, Buses & Pick-ups",
-      "Photos of Ashok Leyland trucks, tippers, buses and light commercial vehicles available at Bimal Leyland.",
+      "Gallery — Ashok Leyland Trucks, Tippers & Buses",
+      "Photos of Ashok Leyland trucks, tippers, transit mixers and buses available at Bimal Auto Commercial Private Limited.",
       IMG.segTrucks,
     ),
   }),

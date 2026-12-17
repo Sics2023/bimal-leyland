@@ -7,7 +7,6 @@ import {
   Factory,
   HardHat,
   Mountain,
-  Package,
   RotateCcw,
   Route as RouteIcon,
   Sparkles,
@@ -26,41 +25,34 @@ export const Route = createFileRoute("/vehicle-advisor")({
   head: () => ({
     meta: pageMeta(
       "Vehicle Advisor — Find the Right Ashok Leyland",
-      "Answer four quick questions and get Ashok Leyland truck, bus or pick-up recommendations matched to your load, route, fuel and budget.",
-      IMG.pickupSunset,
+      "Answer four quick questions and get Ashok Leyland truck, tipper or bus recommendations matched to your load, route and budget.",
+      IMG.segTrucks,
     ),
   }),
   component: Advisor,
 });
 
-type Use = "lastmile" | "regional" | "longhaul" | "construction" | "passengers";
-type Size = "xs" | "s" | "m" | "l" | "xl";
+type Use = "regional" | "longhaul" | "construction" | "passengers";
+type Size = "s" | "m" | "l";
 type Terrain = "city" | "highway" | "hilly" | "mixed";
-type Fuel = "any" | "diesel" | "cng";
 
 const USES: { key: Use; label: string; text: string; icon: typeof Truck }[] = [
   {
-    key: "lastmile",
-    label: "Last-mile delivery",
-    text: "Kirana, FMCG, vegetables, parcels, cylinders",
-    icon: Package,
-  },
-  {
     key: "regional",
     label: "City & regional goods",
-    text: "Distribution between towns and warehouses",
+    text: "Distribution between towns, depots and warehouses",
     icon: Warehouse,
   },
   {
     key: "longhaul",
     label: "Long-haul cargo",
-    text: "Interstate, heavy loads, containers",
+    text: "Interstate, heavy loads, containers, trailers",
     icon: RouteIcon,
   },
   {
     key: "construction",
     label: "Construction & mining",
-    text: "Sand, aggregates, concrete, boom pumps",
+    text: "Sand, aggregates, coal, ready-mix concrete",
     icon: HardHat,
   },
   {
@@ -71,18 +63,26 @@ const USES: { key: Use; label: string; text: string; icon: typeof Truck }[] = [
   },
 ];
 
-const SIZES: Record<"goods" | "passengers", { key: Size; label: string; text: string }[]> = {
-  goods: [
-    { key: "xs", label: "Up to 1.5 tonnes", text: "Small pick-up" },
-    { key: "s", label: "1.5 – 2.5 tonnes", text: "Large pick-up" },
-    { key: "m", label: "3 – 8 tonnes", text: "Light truck" },
-    { key: "l", label: "9 – 19 tonnes", text: "Intermediate truck" },
-    { key: "xl", label: "20 tonnes and above", text: "Heavy, multi-axle" },
+const SIZES: Record<Use, { key: Size; label: string; text: string }[]> = {
+  regional: [
+    { key: "s", label: "Up to 19 tonnes GVW", text: "Intermediate truck (ICV)" },
+    { key: "m", label: "20 – 35 tonnes GVW", text: "Multi-axle (MAV)" },
+    { key: "l", label: "Above 35 tonnes GVW", text: "Heavy multi-axle (MAV)" },
+  ],
+  longhaul: [
+    { key: "s", label: "Up to 19 tonnes GVW", text: "Intermediate truck (ICV)" },
+    { key: "m", label: "20 – 35 tonnes GVW", text: "Multi-axle (MAV)" },
+    { key: "l", label: "Above 35 tonnes or trailer", text: "Heavy MAV / tractor-trailer" },
+  ],
+  construction: [
+    { key: "s", label: "Smaller sites, up to 19 T", text: "ICV tipper" },
+    { key: "m", label: "Heavy tipping work", text: "8x4, 10x2 and 10x4 tippers" },
+    { key: "l", label: "Concrete work", text: "Transit mixer / boom pump" },
   ],
   passengers: [
-    { key: "s", label: "Up to 25 seats", text: "Mini bus / van" },
-    { key: "m", label: "26 – 45 seats", text: "Standard bus" },
-    { key: "l", label: "45+ seats or sleeper", text: "Coach / long route" },
+    { key: "s", label: "Up to 45 seats", text: "School, staff and city bus" },
+    { key: "m", label: "45+ seats", text: "Intercity coach" },
+    { key: "l", label: "Sleeper or long route", text: "Garud and large coaches" },
   ],
 };
 
@@ -93,101 +93,50 @@ const TERRAINS: { key: Terrain; label: string; icon: typeof Truck }[] = [
   { key: "mixed", label: "A bit of everything", icon: Truck },
 ];
 
-const num = (s: string | null) => {
-  if (!s) return null;
-  const m = s.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
-  return m ? parseFloat(m[1]) : null;
-};
+const bySlugs = (slugs: string[]) => VEHICLES.filter((v) => slugs.includes(v.slug));
 
-/** Payload in tonnes, from the spec sheet (kg or T). */
-function payloadT(v: Vehicle) {
-  const p = specValue(v, /payload/i);
-  const n = num(p);
-  if (n == null) return null;
-  return n > 100 ? n / 1000 : n;
-}
-
-function recommend(use: Use, size: Size, terrain: Terrain, fuel: Fuel, budget: number | null) {
+function recommend(use: Use, size: Size, terrain: Terrain, budget: number | null) {
   let pool: Vehicle[] = [];
   const why = new Map<string, string[]>();
   const add = (v: Vehicle, r: string) => why.set(v.slug, [...(why.get(v.slug) ?? []), r]);
+  const gvw = (v: Vehicle) => specValue(v, /gvw|gcw/i);
 
   if (use === "passengers") {
-    // MiTR seats 22-23; Sunshine/Oyster/Lynx/Cheetah are 8-11 m buses; Viking/Garud are full-size coaches.
-    if (size === "s")
-      pool = VEHICLES.filter((v) => v.category === "lcv-passenger" && v.slug !== "mitr-ambulance");
-    else if (size === "m")
-      pool = VEHICLES.filter((v) =>
-        ["sunshine", "lynx-smart", "lynx-strong", "oyster", "cheetah"].includes(v.slug),
-      );
-    else
-      pool = VEHICLES.filter((v) =>
-        ["viking", "garud-12m", "garud-13-5m", "15m-garud", "oyster-wide", "oyster-max"].includes(
-          v.slug,
-        ),
-      );
-    pool.forEach((v) =>
-      add(
-        v,
-        specValue(v, /seat|passenger/i)
-          ? `Seating: ${specValue(v, /seat|passenger/i)}`
-          : `${v.categoryLabel} for your route`,
-      ),
-    );
+    // Sunshine/Oyster/Lynx/Cheetah are 8-11 m buses; Viking/Garud/Oyster Wide & MAX are larger coaches.
+    pool =
+      size === "s"
+        ? bySlugs(["sunshine", "lynx-smart", "lynx-strong", "oyster", "cheetah"])
+        : size === "m"
+          ? bySlugs(["viking", "oyster-wide", "oyster-max", "garud-12m"])
+          : bySlugs(["garud-12m", "garud-13-5m", "15m-garud"]);
+    pool.forEach((v) => {
+      const seats = specValue(v, /seat|passenger/i);
+      add(v, seats ? `Seating: ${seats}` : `${v.categoryLabel} for your route`);
+    });
   } else if (use === "construction") {
     pool =
-      size === "xl"
-        ? VEHICLES.filter((v) => v.category === "tippers")
-        : VEHICLES.filter((v) => v.category === "tippers" || v.slug === "icv-tippers");
-    pool.forEach((v) => add(v, `Built for ${v.categoryLabel.toLowerCase()}`));
+      size === "s"
+        ? bySlugs(["icv-tippers"])
+        : size === "m"
+          ? bySlugs(["8x4-tipper", "10x2-tipper", "10x4-tipper"])
+          : bySlugs(["transit-mixers", "boom-pump"]);
+    pool.forEach((v) => add(v, gvw(v) ? `GVW ${gvw(v)}` : "Built for construction sites"));
   } else {
-    const ranges: Record<Size, [number, number]> = {
-      xs: [0, 1.5],
-      s: [1.5, 2.6],
-      m: [2.6, 9],
-      l: [9, 19.5],
-      xl: [19.5, 99],
-    };
-    const [lo, hi] = ranges[size];
-    if (size === "xs" || size === "s") {
-      pool = VEHICLES.filter((v) => v.category === "small-commercial").filter((v) => {
-        const p = payloadT(v);
-        return p == null ? false : p > lo - 0.1 && p <= hi;
-      });
-      pool.forEach((v) => add(v, `Payload ${specValue(v, /payload/i)} fits your load`));
-    } else if (size === "m") {
-      pool = VEHICLES.filter((v) => v.category === "lcv-goods" || v.slug === "partner-super");
-      pool.forEach((v) =>
-        add(
-          v,
-          v.category === "lcv-goods"
-            ? "Light truck for 3–8 tonne loads"
-            : `GVW ${specValue(v, /gvw/i)}`,
-        ),
-      );
-    } else if (size === "l") {
-      pool = VEHICLES.filter((v) => v.category === "icv-trucks" && v.slug !== "icv-tippers").concat(
-        VEHICLES.filter((v) => v.slug === "haulage-4x2-gvw-19t"),
-      );
-      pool.forEach((v) => add(v, `GVW ${specValue(v, /gvw/i) ?? "9–19 T"}`));
-    } else {
-      pool = VEHICLES.filter(
-        (v) =>
-          (v.category === "haulage" && v.slug !== "haulage-4x2-gvw-19t") ||
-          (use === "longhaul" && v.category === "tractors"),
-      );
-      pool.forEach((v) => add(v, `GVW ${specValue(v, /gvw|gcw/i) ?? "20 T+"}`));
-    }
+    pool =
+      size === "s"
+        ? VEHICLES.filter((v) => v.category === "icv-trucks" && v.slug !== "icv-tippers").concat(
+            bySlugs(["haulage-4x2-gvw-19t"]),
+          )
+        : size === "m"
+          ? bySlugs(["haulage-6x4", "haulage-6x2-gvw-26t-31t", "haulage-8x2-gvw-35t"])
+          : bySlugs([
+              "haulage-10x2-gvw-48t",
+              "avtr-4525h-dtla",
+              "avtr-4625h-la",
+              "avtr-4925h-dtla",
+            ]).concat(use === "longhaul" ? VEHICLES.filter((v) => v.category === "tractors") : []);
+    pool.forEach((v) => add(v, gvw(v) ? `GVW ${gvw(v)}` : v.categoryLabel));
   }
-
-  if (fuel === "cng") {
-    const cng = pool.filter((v) => /cng|twin fuel/i.test(v.name));
-    if (cng.length) {
-      pool = cng;
-      pool.forEach((v) => add(v, "Runs on CNG — lower running cost"));
-    }
-  } else if (fuel === "diesel")
-    pool = pool.filter((v) => !/cng/i.test(v.name) || /twin fuel/i.test(v.name));
 
   if (terrain === "hilly")
     pool.forEach(
@@ -217,23 +166,19 @@ function Advisor() {
   const [use, setUse] = useState<Use | null>(null);
   const [size, setSize] = useState<Size | null>(null);
   const [terrain, setTerrain] = useState<Terrain | null>(null);
-  const [fuel, setFuel] = useState<Fuel>("any");
   const [budget, setBudget] = useState<number>(0);
-  const sizes = SIZES[use === "passengers" ? "passengers" : "goods"];
+  const sizes = use ? SIZES[use] : [];
   const result = useMemo(
     () =>
-      step === 4 && use && size && terrain
-        ? recommend(use, size, terrain, fuel, budget || null)
-        : [],
-    [step, use, size, terrain, fuel, budget],
+      step === 4 && use && size && terrain ? recommend(use, size, terrain, budget || null) : [],
+    [step, use, size, terrain, budget],
   );
-  const steps = ["Use", "Size", "Roads", "Fuel & budget"];
+  const steps = ["Use", "Size", "Roads", "Budget"];
   const reset = () => {
     setStep(0);
     setUse(null);
     setSize(null);
     setTerrain(null);
-    setFuel("any");
     setBudget(0);
   };
 
@@ -247,7 +192,7 @@ function Advisor() {
           </>
         }
         sub="Tell us what you carry and where you drive. We'll match you with models from the official Ashok Leyland range — then our experts fine-tune the variant and body."
-        image={IMG.pickupSunset}
+        image={IMG.segTrucks}
         crumbs={[{ label: "Vehicle Advisor" }]}
       />
       <section className="py-14 md:py-20">
@@ -281,7 +226,7 @@ function Advisor() {
             className="mt-10 rounded-[2rem] border border-border bg-white p-6 shadow-soft animate-in fade-in slide-in-from-bottom-4 duration-500 md:p-10"
           >
             {step === 0 && (
-              <Q title="What will the vehicle mostly carry?">
+              <Q title="What will the vehicle mostly do?">
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {USES.map((u) => (
                     <Choice
@@ -305,7 +250,9 @@ function Advisor() {
                 title={
                   use === "passengers"
                     ? "How many passengers?"
-                    : "How much do you carry on a typical trip?"
+                    : use === "construction"
+                      ? "What kind of construction work?"
+                      : "How heavy is a typical load (GVW)?"
                 }
               >
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -343,24 +290,8 @@ function Advisor() {
               </Q>
             )}
             {step === 3 && (
-              <Q title="Fuel preference and budget">
-                <div className="flex flex-wrap gap-2">
-                  {(["any", "diesel", "cng"] as Fuel[]).map((f) => (
-                    <button
-                      key={f}
-                      onClick={() => setFuel(f)}
-                      className={cn(
-                        "rounded-full border px-5 py-2.5 text-sm font-semibold transition",
-                        fuel === f
-                          ? "border-primary bg-primary text-white"
-                          : "border-border hover:border-primary",
-                      )}
-                    >
-                      {f === "any" ? "No preference" : f === "cng" ? "CNG" : "Diesel"}
-                    </button>
-                  ))}
-                </div>
-                <label className="mt-8 block">
+              <Q title="What's your budget?">
+                <label className="block">
                   <span className="flex items-baseline justify-between">
                     <span className="text-sm font-semibold text-muted-foreground">
                       Maximum budget (ex-showroom)
@@ -372,7 +303,7 @@ function Advisor() {
                   <input
                     type="range"
                     min={0}
-                    max={70}
+                    max={80}
                     step={1}
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
@@ -421,8 +352,8 @@ function Advisor() {
                   </div>
                 ) : (
                   <p className="mt-6 text-muted-foreground">
-                    No model in the list matches every answer exactly — usually a budget or fuel
-                    choice. Our product experts can suggest the closest configuration.
+                    No model in the list matches every answer exactly — usually a budget choice. Our
+                    product experts can suggest the closest configuration.
                   </p>
                 )}
                 <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-8">

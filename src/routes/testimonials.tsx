@@ -14,7 +14,7 @@ export const Route = createFileRoute("/testimonials")({
   head: () => ({
     meta: pageMeta(
       "Customer Stories & Testimonials",
-      "What transporters, fleet owners and drivers say about Ashok Leyland vehicles and Bimal Leyland's sales and service.",
+      "What transporters, fleet owners and drivers say about Ashok Leyland vehicles and Bimal Auto Commercial Private Limited's sales and service.",
       IMG.avtrSunset,
     ),
   }),

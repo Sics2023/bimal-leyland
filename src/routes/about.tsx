@@ -20,8 +20,8 @@ import { openEnquiry } from "@/lib/events";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: pageMeta(
-      "About Bimal Leyland",
-      `Bimal Leyland is the authorised Ashok Leyland dealership from the ${SITE.group.name}, serving businesses in ${SITE.address.state} since ${SITE.group.since}.`,
+      "About Bimal Auto Commercial Private Limited",
+      `Bimal Auto Commercial Private Limited is the authorised Ashok Leyland dealership from the ${SITE.group.name}, serving businesses in ${SITE.address.state} since ${SITE.group.since}.`,
       IMG.plant,
     ),
   }),
@@ -39,7 +39,7 @@ const MILESTONES = [
   },
   {
     year: "Today",
-    text: "Brings Ashok Leyland's full commercial vehicle range — trucks, buses and pick-ups — to our customers.",
+    text: "Brings Ashok Leyland's heavy and intermediate commercial vehicles — trucks, tippers and buses — to our customers.",
   },
   {
     year: "Next",
@@ -58,7 +58,7 @@ function About() {
             A trusted name, <span className="text-sky">now moving India's goods and people.</span>
           </>
         }
-        sub={`Bimal Leyland brings together the ${SITE.group.name}'s ${years}+ years of customer trust and Ashok Leyland's 75+ years of engineering commercial vehicles.`}
+        sub={`Bimal Auto Commercial Private Limited brings together the ${SITE.group.name}'s ${years}+ years of customer trust and Ashok Leyland's 75+ years of engineering commercial vehicles.`}
         image={IMG.plant}
         crumbs={[{ label: "About Us" }]}
       />
@@ -77,12 +77,12 @@ function About() {
         }
       >
         <p>
-          Bimal Leyland is the authorised Ashok Leyland dealership from the {SITE.group.name}. For
-          decades, families and businesses in {SITE.address.state} have trusted the group for honest
-          advice and dependable service.
+          Bimal Auto Commercial Private Limited is the authorised Ashok Leyland dealership from the{" "}
+          {SITE.group.name}. For decades, families and businesses in {SITE.address.state} have
+          trusted the group for honest advice and dependable service.
         </p>
         <p>
-          We bring that same promise to commercial vehicles. A truck, bus or pick-up is a working
+          We bring that same promise to commercial vehicles. A truck, tipper or bus is a working
           asset — so we help you choose the right one, finance it, keep it running and grow your
           fleet when the time comes.
         </p>
@@ -187,7 +187,7 @@ function About() {
           {
             icon: Leaf,
             title: "Cleaner technology",
-            text: "CNG, electric and alternative-fuel options across the range.",
+            text: "Electric and alternative-fuel technology across the wider Ashok Leyland range.",
           },
           {
             icon: MapPin,

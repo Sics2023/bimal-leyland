@@ -40,17 +40,11 @@ export function findVehicles(q: string): Vehicle[] {
 }
 
 const CATEGORY_WORDS: [RegExp, CategoryKey][] = [
-  [/school|staff|ambulance|mitr|passenger van/, "lcv-passenger"],
-  [/\bbus|coach|sleeper|tourist|route/, "buses"],
+  [/\bbus|coach|sleeper|tourist|route|school|staff/, "buses"],
   [/tipper|construction|mining|sand|stone|transit mixer|rmc|concrete|boom pump/, "tippers"],
   [/tractor|trailer|container|semi/, "tractors"],
   [/haulage|long haul|multi axle|10x2|8x2|6x2|6x4|interstate/, "haulage"],
   [/icv|intermediate|boss|ecomet|partner super|9 ton|10 ton|12 ton|16 ton/, "icv-trucks"],
-  [/partner|4 tyre|6 tyre|lcv goods|3 ton|4 ton/, "lcv-goods"],
-  [
-    /pick ?up|pickup|dost|saathi|scv|small commercial|last mile|kirana|vegetable|delivery|cng/,
-    "small-commercial",
-  ],
 ];
 
 function budgetLakh(q: string): number | null {
@@ -89,7 +83,23 @@ export function answer(raw: string): AssistantReply {
 
   if (!q)
     return {
-      text: "Ask me about any Ashok Leyland truck, bus or pick-up — prices, payload, mileage, comparisons — or about service and finance.",
+      text: "Ask me about any Ashok Leyland truck, tipper or bus — prices, payload, mileage, comparisons — or about service and finance.",
+    };
+
+  // This dealership sells HCV only (ICV, MAV haulage, tippers, transit mixers, tractors, buses) -- no light commercials.
+  if (
+    !/drop/.test(q) &&
+    /\b(dost|bada dost|saathi|mitr|pick ?ups?|pickups?|scv|lcv|light commercial|small commercial|cng)\b|partner (4|6|four|six)/.test(
+      q,
+    )
+  )
+    return {
+      text: `${SITE.name} deals in Ashok Leyland's heavy and intermediate commercial vehicles — ICV trucks, multi-axle (MAV) haulage trucks, tippers, transit mixers, tractor-trailers and buses. Light commercials such as the Dost, Bada Dost, Saathi, Partner 4/6 tyre and MiTR are not available at our dealership.`,
+      actions: [
+        { label: "See our trucks", kind: "link", value: "/trucks" },
+        { label: "Tippers & mixers", kind: "link", value: "/tippers" },
+        ...cta,
+      ],
     };
 
   if (
@@ -99,12 +109,8 @@ export function answer(raw: string): AssistantReply {
     return {
       text: `Hello! I'm the ${SITE.name} assistant. I can help you pick the right Ashok Leyland vehicle, check prices and specs, or connect you with our team.`,
       actions: [
-        { label: "Best pick-up under ₹10 lakh", kind: "ask", value: "Best pick-up under 10 lakh" },
-        {
-          label: "Compare Bada Dost i4 vs Bada Dost i5",
-          kind: "ask",
-          value: "Compare Bada Dost i4 vs Bada Dost i5",
-        },
+        { label: "ICV trucks under ₹25 lakh", kind: "ask", value: "ICV truck under 25 lakh" },
+        { label: "Compare BOSS vs ecomet STAR", kind: "ask", value: "Compare BOSS vs ecomet STAR" },
         { label: "Book a service", kind: "ask", value: "How do I book a service?" },
       ],
     };
@@ -136,7 +142,7 @@ export function answer(raw: string): AssistantReply {
 
   if (/service|servicing|maintenance|workshop|repair|amc|annual maintenance/.test(q))
     return {
-      text: `Our authorised workshop services every Ashok Leyland truck, bus and LCV with trained technicians and genuine LEYPARTS. We also offer Annual Maintenance Contracts, AL Recon aggregates and at-site support for tippers.`,
+      text: `Our authorised workshop services every Ashok Leyland truck, tipper and bus with trained technicians and genuine LEYPARTS. We also offer pick-up & drop from your yard or site, Annual Maintenance Contracts, AL Recon aggregates and at-site support for tippers.`,
       actions: [
         { label: "Book a service", kind: "enquiry", value: "Book a service" },
         { label: "Service & AL Total Care", kind: "link", value: "/service" },
@@ -177,7 +183,7 @@ export function answer(raw: string): AssistantReply {
     return {
       text: v
         ? `${v.name} starts at ${formatLakh(v.priceFrom)}*. With 20% down and a 5-year loan at about 11%, the EMI is roughly **₹${Math.round(emi((v.priceFrom ?? 0) * 100000 * 0.8, 11, 60)).toLocaleString("en-IN")}/month** — use the calculator for your own numbers.`
-        : "We work with leading banks and NBFCs for truck, bus and pick-up loans — up to 90% funding on many models, subject to approval. Try the EMI calculator for an estimate.",
+        : "We work with leading banks and NBFCs for truck, tipper and bus loans — up to 90% funding on many models, subject to approval. Try the EMI calculator for an estimate.",
       actions: [
         { label: "EMI calculator", kind: "link", value: "/emi-calculator" },
         { label: "Finance enquiry", kind: "enquiry", value: "Finance enquiry" },
@@ -240,17 +246,14 @@ export function answer(raw: string): AssistantReply {
   // recommendations by use / budget
   const cat = CATEGORY_WORDS.find(([re]) => re.test(q))?.[1];
   const budget = budgetLakh(raw);
-  const wantsCng = /cng|gas/.test(q);
-  if (cat || budget || wantsCng) {
-    let list = VEHICLES.filter(
-      (v) => (!cat || v.category === cat) && (!wantsCng || /cng|twin fuel/i.test(v.name)),
-    );
+  if (cat || budget) {
+    let list = VEHICLES.filter((v) => !cat || v.category === cat);
     if (budget) list = list.filter((v) => v.priceFrom != null && v.priceFrom <= budget);
     list = list.sort((a, b) => (a.priceFrom ?? 999) - (b.priceFrom ?? 999)).slice(0, 4);
     if (list.length) {
       const label = cat ? CATEGORIES.find((c) => c.key === cat)!.label : "vehicles";
       return {
-        text: `Good options${budget ? ` under ₹${budget} lakh` : ""} in ${label}${wantsCng ? " (CNG)" : ""}:\n${list.map((v) => `• ${v.name} — ${formatLakh(v.priceFrom)}`).join("\n")}\n\nFor a tailored pick, try the Vehicle Advisor.`,
+        text: `Good options${budget ? ` under ₹${budget} lakh` : ""} in ${label}:\n${list.map((v) => `• ${v.name} — ${formatLakh(v.priceFrom)}`).join("\n")}\n\nFor a tailored pick, try the Vehicle Advisor.`,
         vehicles: list,
         actions: [{ label: "Vehicle Advisor", kind: "link", value: "/vehicle-advisor" }, ...cta],
       };
@@ -264,7 +267,7 @@ export function answer(raw: string): AssistantReply {
   return {
     text: "I'm not sure about that one yet. I can answer questions on Ashok Leyland models, prices, specs, service, finance and our showroom — or our team can help directly.",
     actions: [
-      { label: "Best pick-up under ₹10 lakh", kind: "ask", value: "Best pick-up under 10 lakh" },
+      { label: "Tippers for construction", kind: "ask", value: "Which tipper for construction?" },
       { label: "Buses for schools", kind: "ask", value: "Which bus is good for a school?" },
       { label: "WhatsApp our team", kind: "whatsapp" },
     ],

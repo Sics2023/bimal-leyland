@@ -5,15 +5,15 @@ const AL = "https://www.ashokleyland.com/backend/wp-content/uploads/";
 export const IMG = {
   heroTruck: `${AL}2024/02/2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg`,
   heroTruckAlt: `${AL}2024/02/2620-6x2-Truck-1.jpg`,
-  heroPickup: `${AL}2025/03/DostXL-CNG-4.jpg`,
+  heroTipper: `${AL}2025/04/01_10x2.jpg`,
   heroBus: `${AL}2024/02/02_Viking_Banner-Desktop-1440x620px.jpg`,
   segTrucks: `${AL}2026/06/AVTR-4925H-DTLA-2.jpg`,
   segBuses: `${AL}2024/10/Oyster-Wide-8-Various.jpg`,
-  segLcv: `${AL}2024/08/Job-No_108_BADA-DOST-i5-5.jpg`,
+  segConstruction: `${AL}2025/11/backend_wp-content_uploads_2024_03_02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg`,
   tipper: `${AL}2024/02/02_8x4.jpg`,
-  pickupSunset: `${AL}2024/02/badaDost1440620.png`,
-  schoolBus: `${AL}2024/02/MiTR-School-Bus-2.jpg`,
-  partner: `${AL}2024/03/Partner_6T_HSD.jpg`,
+  tipperAlt: `${AL}2024/04/01_10x4.jpg`,
+  schoolBus: `${AL}2024/02/Sunshine-Desktop-1440x620px.jpg`,
+  haulage: `${AL}2024/02/1920-HU_HSD-2.jpg`,
   avtrSunset: `${AL}2026/06/AVTR-4625H-LA-2.jpg`,
   service: `${AL}2024/03/1.-AL-total-care_shutterstock_2039485622.jpg`,
   parts: `${AL}2026/09/backend_wp-content_uploads_2024_03_37.-Sales-service-and-spare-parts_shutterstock_1693977088-1.jpg`,
@@ -38,20 +38,20 @@ export const VIDEOS = [
   { id: "cUF5s3cMzKc", title: "AVTR — the modular truck platform", tag: "Product film" },
 ];
 
-/** ⚠ PLACEHOLDER testimonials -- replace with real Bimal Leyland customers. */
+/** ⚠ PLACEHOLDER testimonials -- replace with real Bimal Auto Commercial Private Limited customers. */
 export const TESTIMONIALS = [
   {
     name: "Rajib Kalita",
     role: "Transporter, Guwahati",
-    vehicle: "Bada Dost i4",
+    vehicle: "ecomet STAR",
     rating: 5,
     quote:
-      "The team explained every variant honestly and had the vehicle registered and on the road within the week. Mileage has been exactly what they promised.",
+      "The team explained every variant honestly and had the truck registered and on the road within the week. Mileage has been exactly what they promised.",
   },
   {
     name: "Ankita Sharma",
     role: "School administrator, Jorhat",
-    vehicle: "MiTR School Bus",
+    vehicle: "Sunshine School Bus",
     rating: 5,
     quote:
       "Safety was our only concern. They walked us through every feature, arranged finance and delivered on the date they committed. Service reminders come on time.",
@@ -74,11 +74,11 @@ export const TESTIMONIALS = [
   },
   {
     name: "Deepak Agarwal",
-    role: "Wholesale trader, Silchar",
-    vehicle: "Dost+ XL CNG",
+    role: "Ready-mix supplier, Silchar",
+    vehicle: "Transit Mixer",
     rating: 5,
     quote:
-      "Running costs on CNG are far lower than our old pick-up. The finance desk got us a good rate with a small down payment.",
+      "Our transit mixers run every day of the week. The finance desk got us a good rate with a small down payment, and the workshop turns jobs around fast.",
   },
   {
     name: "Rituraj Das",
@@ -92,12 +92,12 @@ export const TESTIMONIALS = [
 
 export const HOME_FAQS = [
   {
-    q: "Is Bimal Leyland an authorised Ashok Leyland dealer?",
-    a: "Yes. Bimal Leyland is an authorised Ashok Leyland dealership from the Bimal group, offering new vehicle sales, authorised service, genuine LEYPARTS and finance assistance.",
+    q: "Is Bimal Auto Commercial Private Limited an authorised Ashok Leyland dealer?",
+    a: "Yes. Bimal Auto Commercial Private Limited is an authorised Ashok Leyland dealership from the Bimal group, offering new vehicle sales, authorised service, genuine LEYPARTS and finance assistance.",
   },
   {
     q: "Which Ashok Leyland vehicles can I buy here?",
-    a: "The full commercial range sold in India: the Dost, Bada Dost and Saathi pick-ups, Partner and MiTR light commercials, ICV trucks like BOSS and ecomet STAR, AVTR haulage trucks, tippers, tractor-trailers and buses including Sunshine, Oyster, Lynx, Viking, Cheetah and Garud.",
+    a: "Ashok Leyland's heavy and intermediate commercial vehicles: ICV trucks like BOSS, ecomet STAR and Partner Super, multi-axle (MAV) AVTR haulage trucks, tippers, transit mixers, tractor-trailers, and buses including Sunshine, Oyster, Lynx, Viking, Cheetah and Garud.",
   },
   {
     q: "Are the prices on the website on-road prices?",
@@ -124,26 +124,26 @@ export const HOME_FAQS = [
 /** Blog -- our articles (short, helpful, editable later). */
 export const POSTS = [
   {
-    slug: "how-to-choose-the-right-pickup",
-    title: "How to choose the right pick-up for your business",
+    slug: "how-to-choose-the-right-truck",
+    title: "How to choose the right truck for your business",
     excerpt:
-      "Payload, deck length, fuel type and route — a simple checklist before you buy a Dost or Bada Dost.",
-    image: `${AL}2024/02/01_Bada-Dost-i4-Ultra-Blue.jpg`,
+      "GVW, axles, body, route and running cost — a simple checklist before you buy an ICV, haulage truck or tipper.",
+    image: `${AL}2024/02/2620-6x2-Truck-1.jpg`,
     date: "2026-12-01",
     minutes: 5,
     category: "Buying guide",
     body: [
-      "A pick-up earns money every day it is on the road, so the right choice is the one that matches the job — not the biggest one on the lot.",
+      "A truck earns money every day it is on the road, so the right choice is the one that matches the job — not the biggest one in the yard.",
       "## 1. Start with your typical load",
-      "Write down what you carry on an average day, not the busiest day. If your average load is under 1.2 tonnes, a Dost-class vehicle usually works. Regular loads of 1.5 tonnes and above point to the Bada Dost range.",
-      "## 2. Measure the deck you need",
-      "Light but bulky goods — plastic, packaged foods, furniture — fill the deck before they reach the payload limit. Compare load body lengths: longer XL variants pay for themselves on bulky routes.",
-      "## 3. Diesel or CNG?",
-      "If you run mostly in and around a city with CNG stations on your route, CNG and twin-fuel models cut running costs sharply. For long, hilly or remote routes, diesel remains the safer choice.",
-      "## 4. Think about the driver",
-      "Comfortable seats, power steering and a good turning radius reduce fatigue and accidents. Take a test drive on roads similar to your daily route.",
+      "Write down what you carry on an average trip, not the busiest one. Regular loads of 9–19 tonnes usually point to an ICV like the BOSS or ecomet STAR. Heavier loads call for a multi-axle (MAV) haulage truck from the AVTR range.",
+      "## 2. Pick the axle configuration",
+      "More axles mean a higher legal GVW and more payload, but also more tyres to maintain. Compare 6x2, 8x2 and 10x2 options against the loads and roads you actually run.",
+      "## 3. Choose the right body",
+      "High-side decks, containers, tipper bodies and transit mixers each suit different cargo. The body changes the usable payload, so decide it together with the chassis.",
+      "## 4. Think about the route and the driver",
+      "Hilly routes need torque and good brakes; city routes need a tight turning radius. A comfortable cabin reduces driver fatigue on long hauls. Take a test drive on roads like your daily route.",
       "## 5. Count the total cost",
-      "Look beyond the price: mileage, service intervals, warranty and resale value decide what the vehicle really costs you. Ask us for a cost-per-kilometre comparison of two shortlisted models.",
+      "Look beyond the price: mileage, service intervals, warranty and resale value decide what the truck really costs you. Ask us for a cost-per-kilometre comparison of two shortlisted models.",
     ],
   },
   {
@@ -198,7 +198,7 @@ export const POSTS = [
 
 /**
  * ⚠ DEMO PHOTOS (free Unsplash stock) for the homepage team section and the service sections.
- * Replace with real photos of the Bimal Leyland team, showroom and workshop when the client sends them.
+ * Replace with real photos of the Bimal Auto Commercial Private Limited team, showroom and workshop when the client sends them.
  */
 const DEMO = (id: string) => `https://images.unsplash.com/${id}?w=1200&q=75&auto=format&fit=crop`;
 export const TEAM_PHOTOS = [

@@ -30,7 +30,7 @@ import { Reveal } from "@/components/site/Reveal";
 
 const FAQS = [
   {
-    q: "How do I book a service at Bimal Leyland?",
+    q: "How do I book a service at Bimal Auto Commercial Private Limited?",
     a: "Use the booking form on this page, WhatsApp us or call the service desk. Share your vehicle model, registration number and preferred date — we confirm the slot and an estimate.",
   },
   {
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/service")({
   head: () => ({
     meta: pageMeta(
       "Ashok Leyland Service Centre — Book a Service",
-      "Authorised Ashok Leyland service at Bimal Leyland: trained technicians, genuine LEYPARTS, AMC plans, at-site fleet support and the 24×7 AL helpline.",
+      "Authorised Ashok Leyland service at Bimal Auto Commercial Private Limited: trained technicians, genuine LEYPARTS, AMC plans, at-site fleet support and the 24×7 AL helpline.",
       IMG.service,
     ),
     scripts: [faqJsonLd(FAQS)],
@@ -134,7 +134,7 @@ function Service() {
       <FeatureGrid
         eyebrow="What we do"
         title="Complete care for every Ashok Leyland."
-        sub="From a pick-up to a 49-tonne tractor-trailer, our workshop is equipped for the full range."
+        sub="From an ICV to a 55-tonne tractor-trailer, our workshop is equipped for the full range."
         items={[
           {
             icon: Wrench,

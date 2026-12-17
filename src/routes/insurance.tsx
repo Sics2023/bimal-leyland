@@ -41,8 +41,8 @@ export const Route = createFileRoute("/insurance")({
   head: () => ({
     meta: pageMeta(
       "Commercial Vehicle Insurance & Claims",
-      "Insurance for Ashok Leyland trucks, buses and pick-ups — new policies, renewals, add-ons and hands-on claim support at the Bimal Leyland workshop.",
-      IMG.partner,
+      "Insurance for Ashok Leyland trucks, tippers and buses — new policies, renewals, add-ons and hands-on claim support at the Bimal Auto Commercial Private Limited workshop.",
+      IMG.haulage,
     ),
     scripts: [faqJsonLd(FAQS)],
   }),
@@ -60,7 +60,7 @@ function Insurance() {
           </>
         }
         sub="New policies, renewals and claims for your commercial vehicle — arranged at the dealership, with repairs at our authorised workshop."
-        image={IMG.partner}
+        image={IMG.haulage}
         crumbs={[{ label: "Insurance" }]}
       >
         <button onClick={() => openEnquiry({ kind: "Insurance enquiry" })} className={btn.primary}>

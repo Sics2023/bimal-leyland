@@ -1,4 +1,4 @@
-// One place for the dealership's own details. Everything the site shows about Bimal Leyland (name, numbers, address,
+// One place for the dealership's own details. Everything the site shows about Bimal Auto Commercial Private Limited (name, numbers, address,
 // hours, social links) comes from here.
 //
 // ⚠ PLACEHOLDERS: the sales phone, WhatsApp number, email, street address and map pin below are NOT final -- the client
@@ -6,22 +6,22 @@
 // The Ashok Leyland 24x7 helpline (1800 266 3340) is Ashok Leyland's real toll-free number.
 
 export const SITE = {
-  name: "Bimal Leyland",
-  legalName: "Bimal Leyland",
+  name: "Bimal Auto Commercial Private Limited",
+  legalName: "Bimal Auto Commercial Private Limited",
   tagline: "Authorised Ashok Leyland Dealer",
   region: "Guwahati · Assam",
-  url: "https://www.bimalleyland.com", // placeholder domain
+  url: "https://www.bimalautocommercial.com", // placeholder domain
   description:
-    "Bimal Leyland is the authorised Ashok Leyland dealership in Assam, from the Bimal group. Trucks, tippers, buses and light commercial vehicles — sales, service, genuine parts and finance under one roof.",
+    "Bimal Auto Commercial Private Limited is the authorised Ashok Leyland dealership in Assam, from the Bimal group. Trucks, tippers, transit mixers and buses — sales, service, genuine parts and finance under one roof.",
   /** PLACEHOLDER — client to confirm */
   phone: "+91 90000 00000",
   /** PLACEHOLDER — digits only, with country code */
   whatsapp: "919000000000",
   /** PLACEHOLDER — client to confirm */
-  email: "sales@bimalleyland.com",
+  email: "sales@bimalautocommercial.com",
   /** PLACEHOLDER — client to confirm */
   address: {
-    line1: "Bimal Leyland Showroom & Workshop",
+    line1: "Bimal Auto Commercial Private Limited Showroom & Workshop",
     line2: "NH-27, Guwahati",
     city: "Guwahati",
     state: "Assam",

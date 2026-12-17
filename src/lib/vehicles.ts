@@ -27,16 +27,8 @@ export type Vehicle = {
   testimonials: { quote: string; author: string; place: string; image: string }[];
 };
 
-export type SegmentKey = "trucks" | "buses" | "lcv";
-export type CategoryKey =
-  | "icv-trucks"
-  | "haulage"
-  | "tippers"
-  | "tractors"
-  | "buses"
-  | "small-commercial"
-  | "lcv-goods"
-  | "lcv-passenger";
+export type SegmentKey = "trucks" | "construction" | "buses";
+export type CategoryKey = "icv-trucks" | "haulage" | "tippers" | "tractors" | "buses";
 
 export const VEHICLES = (data as { vehicles: Vehicle[] }).vehicles;
 export const DATA_FETCHED_AT = (data as { fetchedAt: string }).fetchedAt;
@@ -54,7 +46,15 @@ export const SEGMENTS: {
     path: "/trucks",
     tagline: "Built to move the economy",
     blurb:
-      "ICV, haulage, tippers and tractor-trailers — from 9 to 55 tonnes, on the modular AVTR platform and the proven H-series engines.",
+      "ICV trucks, multi-axle haulage (MAV) and tractor-trailers — from 9 to 55 tonnes, on the modular AVTR platform and the proven H-series engines.",
+  },
+  {
+    key: "construction",
+    label: "Tippers & Construction",
+    path: "/tippers",
+    tagline: "Built for the toughest sites",
+    blurb:
+      "Tippers from 6x4 to 10x4, transit mixers and boom pumps — built for quarries, mines and construction sites.",
   },
   {
     key: "buses",
@@ -63,14 +63,6 @@ export const SEGMENTS: {
     tagline: "Every route, every rider",
     blurb:
       "School, staff, city and intercity coaches — Sunshine, Oyster, Lynx, Viking, Cheetah and the Garud range.",
-  },
-  {
-    key: "lcv",
-    label: "Light Commercial",
-    path: "/light-commercial-vehicles",
-    tagline: "Small vehicles, big earnings",
-    blurb:
-      "The Dost and Bada Dost family, Saathi, Partner and MiTR — pick-ups, goods carriers and passenger vehicles for every last-mile job.",
   },
 ];
 
@@ -82,45 +74,24 @@ export const CATEGORIES: {
   blurb: string;
 }[] = [
   {
-    key: "small-commercial",
-    label: "Small Commercial Vehicles",
-    short: "SCV / Pick-ups",
-    segment: "lcv",
-    blurb: "Dost, Bada Dost and Saathi pick-ups",
-  },
-  {
-    key: "lcv-goods",
-    label: "LCV Goods Carriers",
-    short: "LCV Goods",
-    segment: "lcv",
-    blurb: "Partner 4 and 6 tyre trucks",
-  },
-  {
-    key: "lcv-passenger",
-    label: "LCV Passenger",
-    short: "LCV Passenger",
-    segment: "lcv",
-    blurb: "MiTR school, staff and ambulance",
-  },
-  {
     key: "icv-trucks",
     label: "ICV Trucks",
     short: "ICV Trucks",
     segment: "trucks",
-    blurb: "Partner Super, ecomet STAR, BOSS",
+    blurb: "Partner Super, ecomet STAR, BOSS, ICV tippers",
   },
   {
     key: "haulage",
-    label: "Haulage Trucks",
-    short: "Haulage",
+    label: "Haulage Trucks (MAV)",
+    short: "Haulage / MAV",
     segment: "trucks",
     blurb: "AVTR multi-axle haulage, 19 – 49 T",
   },
   {
     key: "tippers",
-    label: "Tippers & Construction",
-    short: "Tippers",
-    segment: "trucks",
+    label: "Tippers & Transit Mixers",
+    short: "Tippers & Mixers",
+    segment: "construction",
     blurb: "Tippers, transit mixers, boom pumps",
   },
   {
@@ -153,14 +124,14 @@ export const cardImage = (v: Vehicle) => v.hero[0]?.desktop || v.gallery[0] || v
 
 /** Featured on the home page. */
 export const FEATURED_SLUGS = [
-  "bada-dost-i4",
-  "dost-plus-xl-cng",
   "boss",
   "avtr-4525h-dtla",
   "10x2-tipper",
+  "transit-mixers",
   "oyster",
-  "partner-6-tyre",
-  "mitr-school-bus",
+  "ecomet-star",
+  "tractor-6x4-with-3-axle-trailer",
+  "viking",
 ];
 export const FEATURED = FEATURED_SLUGS.map(vehicleBySlug).filter(Boolean) as Vehicle[];
 

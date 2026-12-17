@@ -7,7 +7,9 @@ const site = readFileSync(new URL("../src/lib/site.ts", import.meta.url), "utf8"
 const BASE = (site.match(/url:\s*"([^"]+)"/) || [])[1]?.replace(/\/$/, "");
 if (!BASE) throw new Error("SITE.url not found in src/lib/site.ts");
 
-const vehicles = JSON.parse(readFileSync(new URL("../src/data/vehicles.json", import.meta.url), "utf8")).vehicles;
+const vehicles = JSON.parse(
+  readFileSync(new URL("../src/data/vehicles.json", import.meta.url), "utf8"),
+).vehicles;
 const content = readFileSync(new URL("../src/data/content.ts", import.meta.url), "utf8");
 const posts = [...content.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 
@@ -16,7 +18,7 @@ const pages = [
   ["/vehicles", "0.9"],
   ["/trucks", "0.9"],
   ["/buses", "0.9"],
-  ["/light-commercial-vehicles", "0.9"],
+  ["/tippers", "0.9"],
   ["/vehicle-advisor", "0.7"],
   ["/emi-calculator", "0.7"],
   ["/service", "0.8"],
@@ -42,5 +44,8 @@ ${pages.map(([p, pr]) => `  <url><loc>${BASE}${p}</loc><lastmod>${today}</lastmo
 </urlset>
 `;
 writeFileSync(new URL("../public/sitemap.xml", import.meta.url), xml);
-writeFileSync(new URL("../public/robots.txt", import.meta.url), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+writeFileSync(
+  new URL("../public/robots.txt", import.meta.url),
+  `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`,
+);
 console.log(`sitemap.xml: ${pages.length} URLs on ${BASE}`);

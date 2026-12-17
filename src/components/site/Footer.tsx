@@ -19,10 +19,7 @@ const COLS = [
   {
     title: "Vehicles",
     links: [
-      ...SEGMENTS.map((s) => ({
-        label: s.label === "Light Commercial" ? "Light Commercial Vehicles" : s.label,
-        to: s.path,
-      })),
+      ...SEGMENTS.map((s) => ({ label: s.label, to: s.path })),
       { label: "All vehicles", to: "/vehicles" },
       { label: "Vehicle Advisor", to: "/vehicle-advisor" },
       { label: "Pre-owned & exchange", to: "/used-vehicles" },

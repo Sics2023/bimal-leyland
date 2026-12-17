@@ -19,8 +19,8 @@ export const Route = createFileRoute("/vehicles/")({
   }),
   head: () => ({
     meta: pageMeta(
-      "All Ashok Leyland Vehicles — Trucks, Buses & LCVs",
-      `Browse all ${VEHICLES.length} Ashok Leyland trucks, buses and light commercial vehicles at Bimal Leyland, Assam. Compare prices and specifications.`,
+      "All Ashok Leyland Vehicles — Trucks, Tippers & Buses",
+      `Browse all ${VEHICLES.length} Ashok Leyland trucks, tippers, transit mixers and buses at Bimal Auto Commercial Private Limited, Assam. Compare prices and specifications.`,
       IMG.segTrucks,
     ),
   }),
@@ -38,7 +38,6 @@ function AllVehicles() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [q, setQ] = useState("");
-  const [fuel, setFuel] = useState<"all" | "cng">("all");
   const [sort, setSort] = useState<keyof typeof SORTS>("featured");
   const seg = search.segment;
   const cat = search.category;
@@ -49,7 +48,6 @@ function AllVehicles() {
       (v) =>
         (!seg || v.segment === seg) &&
         (!cat || v.category === cat) &&
-        (fuel === "all" || /cng|twin fuel/i.test(v.name)) &&
         (!needle ||
           `${v.name} ${v.categoryLabel} ${v.variants.map((x) => x.name).join(" ")}`
             .toLowerCase()
@@ -60,14 +58,14 @@ function AllVehicles() {
     if (sort === "price-desc") l = [...l].sort((a, b) => (b.priceFrom ?? -1) - (a.priceFrom ?? -1));
     if (sort === "name") l = [...l].sort((a, b) => a.name.localeCompare(b.name));
     return l;
-  }, [q, seg, cat, fuel, sort]);
+  }, [q, seg, cat, sort]);
 
   const setSeg = (s?: SegmentKey) =>
     navigate({ search: { segment: s, category: undefined }, replace: true, resetScroll: false });
   const setCat = (c?: CategoryKey) =>
     navigate({ search: { segment: seg, category: c }, replace: true, resetScroll: false });
   const cats = CATEGORIES.filter((c) => !seg || c.segment === seg);
-  const filtered = !!(seg || cat || q || fuel !== "all");
+  const filtered = !!(seg || cat || q);
 
   return (
     <main>
@@ -78,7 +76,7 @@ function AllVehicles() {
             Every Ashok Leyland, <span className="text-sky">in one place.</span>
           </>
         }
-        sub={`${VEHICLES.length} trucks, buses and light commercial vehicles — filter by type, compare prices and open any model for full specifications.`}
+        sub={`${VEHICLES.length} trucks, tippers, transit mixers and buses — filter by type, compare prices and open any model for full specifications.`}
         image={IMG.avtrSunset}
         crumbs={[{ label: "Vehicles" }]}
       />
@@ -102,22 +100,11 @@ function AllVehicles() {
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Search a model, e.g. Bada Dost, BOSS, Garud"
+                  placeholder="Search a model, e.g. BOSS, AVTR, Garud"
                   className="w-full rounded-full border border-input bg-background py-3 pl-11 pr-4 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"
                 />
               </label>
               <div className="flex gap-2">
-                <button
-                  onClick={() => setFuel(fuel === "cng" ? "all" : "cng")}
-                  className={cn(
-                    "whitespace-nowrap rounded-full border px-4 py-3 text-sm font-semibold transition",
-                    fuel === "cng"
-                      ? "border-primary bg-primary text-white"
-                      : "border-border hover:border-primary",
-                  )}
-                >
-                  CNG only
-                </button>
                 <label className="relative flex items-center">
                   <SlidersHorizontal className="pointer-events-none absolute left-4 h-4 w-4 text-muted-foreground" />
                   <select
@@ -160,7 +147,6 @@ function AllVehicles() {
               <button
                 onClick={() => {
                   setQ("");
-                  setFuel("all");
                   navigate({ search: {}, replace: true, resetScroll: false });
                 }}
                 className="inline-flex items-center gap-1 text-sm font-semibold text-primary"

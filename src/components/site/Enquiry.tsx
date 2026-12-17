@@ -224,7 +224,7 @@ export function EnquiryDialog() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Talk to Bimal Leyland"
+            aria-label="Talk to Bimal Auto Commercial Private Limited"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
@@ -242,8 +242,8 @@ export function EnquiryDialog() {
                   The right vehicle starts with one conversation.
                 </h3>
                 <p className="mt-4 text-sm leading-relaxed text-white/70">
-                  Tell us about your route and load. A Bimal Leyland product expert will call you
-                  back with the right model, on-road price and finance options.
+                  Tell us about your route and load. A Bimal Auto Commercial Private Limited product
+                  expert will call you back with the right model, on-road price and finance options.
                 </p>
                 <div className="mt-8 space-y-3">
                   <a

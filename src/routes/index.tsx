@@ -11,6 +11,7 @@ import {
   Factory,
   Globe2,
   Handshake,
+  HardHat,
   Headphones,
   Landmark,
   LifeBuoy,
@@ -93,17 +94,17 @@ const SLIDES = [
     cta: { label: "Explore trucks", to: "/trucks" },
   },
   {
-    img: IMG.heroPickup,
-    eyebrow: "Dost & Bada Dost range",
+    img: IMG.heroTipper,
+    eyebrow: "Tippers & transit mixers",
     title: (
       <>
-        Small vehicle.
+        Built for the
         <br />
-        <span className="text-gradient">Big business.</span>
+        <span className="text-gradient">toughest sites.</span>
       </>
     ),
-    sub: "Pick-ups that carry more, sip less and earn every day — diesel, CNG and twin-fuel, from just over ₹6 lakh*.",
-    cta: { label: "Explore pick-ups", to: "/light-commercial-vehicles" },
+    sub: "8x4, 10x2 and 10x4 tippers, transit mixers and boom pumps — for quarries, mines and construction projects across the North East.",
+    cta: { label: "Explore tippers", to: "/tippers" },
   },
   {
     img: IMG.heroBus,
@@ -235,7 +236,7 @@ function Hero() {
 function TrustStrip() {
   const items = [
     { icon: BadgeCheck, value: "Authorised", label: "Ashok Leyland dealer" },
-    { icon: Truck, value: `${VEHICLES.length}+`, label: "Trucks, buses & LCVs" },
+    { icon: Truck, value: `${VEHICLES.length}+`, label: "Trucks, tippers & buses" },
     { icon: Landmark, value: `Since ${SITE.group.since}`, label: `The ${SITE.group.name} legacy` },
     { icon: Package, value: "89,000+", label: "Genuine parts range" },
     { icon: Headphones, value: "24×7", label: "AL roadside helpline" },
@@ -269,10 +270,14 @@ function TrustStrip() {
 function RangeBySegment() {
   const img: Record<SegmentKey, string> = {
     trucks: IMG.segTrucks,
+    construction: IMG.segConstruction,
     buses: IMG.segBuses,
-    lcv: IMG.segLcv,
   };
-  const icon: Record<SegmentKey, typeof Truck> = { trucks: Truck, buses: Bus, lcv: Package };
+  const icon: Record<SegmentKey, typeof Truck> = {
+    trucks: Truck,
+    construction: HardHat,
+    buses: Bus,
+  };
   return (
     <section id="range" className="relative py-20 md:py-28">
       <div className="container-x">
@@ -502,13 +507,14 @@ function WhyBimal() {
         </Reveal>
         <div>
           <SectionHeading
-            eyebrow="Why Bimal Leyland"
+            eyebrow="Why Bimal Auto Commercial Private Limited"
             title={
               <>
-                Why businesses choose <span className="text-gradient">Bimal Leyland.</span>
+                Why businesses choose{" "}
+                <span className="text-gradient">Bimal Auto Commercial Private Limited.</span>
               </>
             }
-            sub={`Four decades of the ${SITE.group.name}'s customer-first way of working, now for trucks, buses and commercial vehicles.`}
+            sub={`Four decades of the ${SITE.group.name}'s customer-first way of working, now for trucks, tippers, transit mixers and buses.`}
           />
           <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {reasons.map((r, k) => (
@@ -585,14 +591,14 @@ function Legacy() {
 
 /* ───────────────────────── ADVISOR ───────────────────────── */
 function AdvisorTeaser() {
-  const steps = ["What you carry", "How much", "Where you drive", "Fuel & budget"];
+  const steps = ["What you carry", "How much", "Where you drive", "Your budget"];
   return (
     <section className="relative overflow-hidden py-20 md:py-28">
       <div className="container-x">
         <Reveal className="relative overflow-hidden rounded-[2.25rem] bg-brand-gradient p-8 text-white shadow-glow md:p-14">
           <div className="bg-grid-dark absolute inset-0 opacity-50" />
           <img
-            src={IMG.pickupSunset}
+            src={IMG.tipper}
             alt=""
             loading="lazy"
             className="absolute -bottom-6 right-0 hidden w-[52%] max-w-[640px] object-contain drop-shadow-2xl lg:block"

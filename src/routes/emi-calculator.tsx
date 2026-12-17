@@ -36,7 +36,7 @@ export const Route = createFileRoute("/emi-calculator")({
   head: () => ({
     meta: pageMeta(
       "EMI Calculator & Commercial Vehicle Finance",
-      "Estimate the monthly EMI for any Ashok Leyland truck, bus or pick-up and apply for commercial vehicle finance through Bimal Leyland's lending partners.",
+      "Estimate the monthly EMI for any Ashok Leyland truck, tipper or bus and apply for commercial vehicle finance through Bimal Auto Commercial Private Limited's lending partners.",
       IMG.finance,
     ),
     scripts: [faqJsonLd(FAQS)],

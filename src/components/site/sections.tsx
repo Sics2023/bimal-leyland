@@ -324,7 +324,7 @@ export function FindUs() {
             </div>
           </div>
           <iframe
-            title="Map to Bimal Leyland"
+            title="Map to Bimal Auto Commercial Private Limited"
             src={`https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=12&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -360,7 +360,7 @@ export const AFTERSALES = [
     title: "Insurance & claims",
     text: "Commercial vehicle cover and hands-on claim support.",
     to: "/insurance",
-    img: IMG.partner,
+    img: IMG.haulage,
   },
   {
     title: "Exchange & pre-owned",

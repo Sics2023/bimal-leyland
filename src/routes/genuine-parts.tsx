@@ -20,7 +20,7 @@ import { Reveal } from "@/components/site/Reveal";
 const FAQS = [
   {
     q: "How do I know a part is genuine?",
-    a: "Genuine Ashok Leyland LEYPARTS come in branded packaging with security labels and a part number. Buying from an authorised dealer like Bimal Leyland is the surest way to get the real part.",
+    a: "Genuine Ashok Leyland LEYPARTS come in branded packaging with security labels and a part number. Buying from an authorised dealer like Bimal Auto Commercial Private Limited is the surest way to get the real part.",
   },
   {
     q: "Can I order parts without bringing the vehicle?",
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/genuine-parts")({
   head: () => ({
     meta: pageMeta(
       "Genuine Ashok Leyland Spare Parts — LEYPARTS",
-      "Buy genuine Ashok Leyland LEYPARTS, lubricants and accessories at Bimal Leyland. Engine, brake, clutch, suspension and filter parts for trucks, buses and pick-ups.",
+      "Buy genuine Ashok Leyland LEYPARTS, lubricants and accessories at Bimal Auto Commercial Private Limited. Engine, brake, clutch, suspension and filter parts for trucks, tippers and buses.",
       IMG.leyparts,
     ),
     scripts: [faqJsonLd(FAQS)],

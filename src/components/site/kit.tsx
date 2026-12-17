@@ -2,55 +2,46 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { SITE, formatLakh } from "@/lib/site";
+import { formatLakh } from "@/lib/site";
 import { cardImage, vehiclePath, type Vehicle } from "@/lib/vehicles";
 import { Reveal } from "@/components/site/Reveal";
 
-/* ───────────── Brand mark ───────────── */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={cn("h-10 w-10", className)} aria-hidden>
-      <defs>
-        <linearGradient id="bl-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0047c2" />
-          <stop offset="0.6" stopColor="#0b6bff" />
-          <stop offset="1" stopColor="#18a4f5" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="url(#bl-g)" />
-      {/* stylised "b" + road line */}
-      <path
-        d="M13 9.5v21h8.2c4.3 0 7.3-2.6 7.3-6.4 0-3.7-2.9-6.3-7-6.3H17.6V9.5Z"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path d="M17.6 22h3.4c1.7 0 2.8.9 2.8 2.2s-1.1 2.3-2.8 2.3h-3.4Z" fill="#fff" />
-    </svg>
-  );
-}
-
+/* ───────────── Brand ───────────── */
+/**
+ * The Bimal group logo (same mark as the Bimal Maruti website) + the company name. Two versions of the logo: white
+ * "BIMAL" lettering for dark backgrounds, navy lettering for light ones -- the gold mark is the same.
+ */
 export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <LogoMark />
-      <span className="leading-none">
+    <span className={cn("flex items-center gap-3", className)}>
+      <img
+        src={light ? "/brand/bimal-logo-light.png" : "/brand/bimal-logo-dark.png"}
+        alt="Bimal"
+        width={140}
+        height={250}
+        className="h-12 w-auto shrink-0"
+      />
+      <span
+        className={cn(
+          "border-l pl-3 leading-none",
+          light ? "border-white/20" : "border-foreground/15",
+        )}
+      >
         <span
           className={cn(
-            "block font-display text-[17px] font-semibold tracking-tight",
+            "block whitespace-nowrap font-display text-[15px] font-semibold tracking-tight",
             light ? "text-white" : "text-foreground",
           )}
         >
-          Bimal <span className={light ? "text-sky" : "text-primary"}>Leyland</span>
+          Bimal <span className={light ? "text-sky" : "text-primary"}>Auto Commercial</span>
         </span>
         <span
           className={cn(
-            "mt-1 block text-[10px] font-semibold uppercase tracking-[0.16em]",
+            "mt-1.5 block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em]",
             light ? "text-white/60" : "text-muted-foreground",
           )}
         >
-          {SITE.tagline}
+          Private Limited
         </span>
       </span>
     </span>

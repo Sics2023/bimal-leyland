@@ -18,11 +18,11 @@ import { Route as EmiCalculatorRouteImport } from './routes/emi-calculator'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GenuinePartsRouteImport } from './routes/genuine-parts'
 import { Route as InsuranceRouteImport } from './routes/insurance'
-import { Route as LightCommercialVehiclesRouteImport } from './routes/light-commercial-vehicles'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as TippersRouteImport } from './routes/tippers'
 import { Route as TrucksRouteImport } from './routes/trucks'
 import { Route as UsedVehiclesRouteImport } from './routes/used-vehicles'
 import { Route as VehicleAdvisorRouteImport } from './routes/vehicle-advisor'
@@ -76,11 +76,6 @@ const InsuranceRoute = InsuranceRouteImport.update({
   path: '/insurance',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LightCommercialVehiclesRoute = LightCommercialVehiclesRouteImport.update({
-  id: '/light-commercial-vehicles',
-  path: '/light-commercial-vehicles',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -99,6 +94,11 @@ const TermsRoute = TermsRouteImport.update({
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TippersRoute = TippersRouteImport.update({
+  id: '/tippers',
+  path: '/tippers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrucksRoute = TrucksRouteImport.update({
@@ -147,11 +147,11 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/genuine-parts': typeof GenuinePartsRoute
   '/insurance': typeof InsuranceRoute
-  '/light-commercial-vehicles': typeof LightCommercialVehiclesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service': typeof ServiceRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
+  '/tippers': typeof TippersRoute
   '/trucks': typeof TrucksRoute
   '/used-vehicles': typeof UsedVehiclesRoute
   '/vehicle-advisor': typeof VehicleAdvisorRoute
@@ -170,11 +170,11 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/genuine-parts': typeof GenuinePartsRoute
   '/insurance': typeof InsuranceRoute
-  '/light-commercial-vehicles': typeof LightCommercialVehiclesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service': typeof ServiceRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
+  '/tippers': typeof TippersRoute
   '/trucks': typeof TrucksRoute
   '/used-vehicles': typeof UsedVehiclesRoute
   '/vehicle-advisor': typeof VehicleAdvisorRoute
@@ -194,11 +194,11 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/genuine-parts': typeof GenuinePartsRoute
   '/insurance': typeof InsuranceRoute
-  '/light-commercial-vehicles': typeof LightCommercialVehiclesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/service': typeof ServiceRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
+  '/tippers': typeof TippersRoute
   '/trucks': typeof TrucksRoute
   '/used-vehicles': typeof UsedVehiclesRoute
   '/vehicle-advisor': typeof VehicleAdvisorRoute
@@ -219,11 +219,11 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/genuine-parts'
     | '/insurance'
-    | '/light-commercial-vehicles'
     | '/privacy-policy'
     | '/service'
     | '/terms'
     | '/testimonials'
+    | '/tippers'
     | '/trucks'
     | '/used-vehicles'
     | '/vehicle-advisor'
@@ -242,11 +242,11 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/genuine-parts'
     | '/insurance'
-    | '/light-commercial-vehicles'
     | '/privacy-policy'
     | '/service'
     | '/terms'
     | '/testimonials'
+    | '/tippers'
     | '/trucks'
     | '/used-vehicles'
     | '/vehicle-advisor'
@@ -265,11 +265,11 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/genuine-parts'
     | '/insurance'
-    | '/light-commercial-vehicles'
     | '/privacy-policy'
     | '/service'
     | '/terms'
     | '/testimonials'
+    | '/tippers'
     | '/trucks'
     | '/used-vehicles'
     | '/vehicle-advisor'
@@ -289,11 +289,11 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   GenuinePartsRoute: typeof GenuinePartsRoute
   InsuranceRoute: typeof InsuranceRoute
-  LightCommercialVehiclesRoute: typeof LightCommercialVehiclesRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServiceRoute: typeof ServiceRoute
   TermsRoute: typeof TermsRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  TippersRoute: typeof TippersRoute
   TrucksRoute: typeof TrucksRoute
   UsedVehiclesRoute: typeof UsedVehiclesRoute
   VehicleAdvisorRoute: typeof VehicleAdvisorRoute
@@ -368,13 +368,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsuranceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/light-commercial-vehicles': {
-      id: '/light-commercial-vehicles'
-      path: '/light-commercial-vehicles'
-      fullPath: '/light-commercial-vehicles'
-      preLoaderRoute: typeof LightCommercialVehiclesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -401,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tippers': {
+      id: '/tippers'
+      path: '/tippers'
+      fullPath: '/tippers'
+      preLoaderRoute: typeof TippersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trucks': {
@@ -465,11 +465,11 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   GenuinePartsRoute: GenuinePartsRoute,
   InsuranceRoute: InsuranceRoute,
-  LightCommercialVehiclesRoute: LightCommercialVehiclesRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServiceRoute: ServiceRoute,
   TermsRoute: TermsRoute,
   TestimonialsRoute: TestimonialsRoute,
+  TippersRoute: TippersRoute,
   TrucksRoute: TrucksRoute,
   UsedVehiclesRoute: UsedVehiclesRoute,
   VehicleAdvisorRoute: VehicleAdvisorRoute,

@@ -46,7 +46,7 @@ const C: SegmentContent = {
     },
     {
       q: "Which Ashok Leyland bus is best for schools?",
-      a: "The Sunshine is purpose-built for school transport, and the MiTR school bus suits smaller routes. We'll match seating and features to your requirement.",
+      a: "The Sunshine is purpose-built for school transport. We'll match seating, length and features to your requirement.",
     },
     {
       q: "Can institutions and fleet owners get special support?",
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/buses")({
   head: () => ({
     meta: pageMeta(
       "Ashok Leyland Buses — School, Staff, City & Coach",
-      "Ashok Leyland buses at Bimal Leyland, Assam: Sunshine, Oyster, Lynx, Viking, Cheetah and Garud. Specifications, prices and finance.",
+      "Ashok Leyland buses at Bimal Auto Commercial Private Limited, Assam: Sunshine, Oyster, Lynx, Viking, Cheetah and Garud. Specifications, prices and finance.",
       IMG.heroBus,
     ),
     scripts: [faqJsonLd(C.faqs)],

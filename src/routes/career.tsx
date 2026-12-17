@@ -17,8 +17,8 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/career")({
   head: () => ({
     meta: pageMeta(
-      "Careers at Bimal Leyland",
-      "Build your career in commercial vehicles. Sales, service and parts roles at Bimal Leyland, the authorised Ashok Leyland dealer.",
+      "Careers at Bimal Auto Commercial Private Limited",
+      "Build your career in commercial vehicles. Sales, service and parts roles at Bimal Auto Commercial Private Limited, the authorised Ashok Leyland dealer.",
       IMG.innovation,
     ),
   }),
@@ -34,7 +34,7 @@ const JOBS = [
     exp: "2+ years in commercial vehicle or B2B sales",
   },
   {
-    title: "Sales Executive — Light Commercial Vehicles",
+    title: "Sales Executive — Tippers & Construction",
     team: "Sales",
     type: "Full-time",
     exp: "1+ year in vehicle sales",

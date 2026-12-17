@@ -211,7 +211,7 @@ const navCls = (solid: boolean, active: boolean) =>
   );
 
 function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => void }) {
-  const [cat, setCat] = useState<CategoryKey>("small-commercial");
+  const [cat, setCat] = useState<CategoryKey>("icv-trucks");
   const list = VEHICLES.filter((v) => v.category === cat);
   const c = CATEGORIES.find((x) => x.key === cat)!;
   const seg = SEGMENTS.find((s) => s.key === c.segment)!;
@@ -268,7 +268,7 @@ function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
                 to={s.path}
                 className="rounded-xl bg-muted px-2 py-2 text-center text-[11px] font-bold text-foreground transition hover:bg-primary hover:text-white"
               >
-                All {s.label === "Light Commercial" ? "LCV" : s.label}
+                All {s.key === "construction" ? "Tippers" : s.label}
               </Link>
             ))}
           </div>

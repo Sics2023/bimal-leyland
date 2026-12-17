@@ -12,8 +12,8 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: pageMeta(
-      "Contact Bimal Leyland",
-      `Call, WhatsApp or visit Bimal Leyland, the authorised Ashok Leyland dealer in ${SITE.address.city}, ${SITE.address.state}. Sales, service, parts and finance enquiries.`,
+      "Contact Bimal Auto Commercial Private Limited",
+      `Call, WhatsApp or visit Bimal Auto Commercial Private Limited, the authorised Ashok Leyland dealer in ${SITE.address.city}, ${SITE.address.state}. Sales, service, parts and finance enquiries.`,
       IMG.enquiry,
     ),
   }),

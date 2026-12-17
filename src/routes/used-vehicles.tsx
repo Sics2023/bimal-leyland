@@ -41,7 +41,7 @@ export const Route = createFileRoute("/used-vehicles")({
   head: () => ({
     meta: pageMeta(
       "Exchange & Pre-owned Commercial Vehicles",
-      "Exchange your old truck, bus or pick-up for a new Ashok Leyland at Bimal Leyland. Fair evaluation, quick payment and help with RC transfer and loan closure.",
+      "Exchange your old truck, tipper or bus for a new Ashok Leyland at Bimal Auto Commercial Private Limited. Fair evaluation, quick payment and help with RC transfer and loan closure.",
       IMG.used,
     ),
     scripts: [faqJsonLd(FAQS)],

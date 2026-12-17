@@ -26,7 +26,7 @@ export type SegmentContent = {
   faqs: { q: string; a: string }[];
 };
 
-/** Shared layout for /trucks, /buses and /light-commercial-vehicles. */
+/** Shared layout for /trucks, /tippers and /buses. */
 export function SegmentPage(c: SegmentContent) {
   const seg = segmentOf(c.segment);
   const cats = CATEGORIES.filter((x) => x.segment === c.segment);
