@@ -3,8 +3,9 @@ import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { formatLakh } from "@/lib/site";
-import { cardImage, vehiclePath, type Vehicle } from "@/lib/vehicles";
+import { cardImage, vehiclePath, type VehicleSummary } from "@/lib/vehicles";
 import { Reveal } from "@/components/site/Reveal";
+import { Img } from "@/components/site/Img";
 
 /* ───────────── Brand ───────────── */
 /**
@@ -37,7 +38,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
         </span>
         <span
           className={cn(
-            "mt-1.5 block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em]",
+            "mt-1.5 block whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.2em]",
             light ? "text-white/60" : "text-muted-foreground",
           )}
         >
@@ -179,7 +180,7 @@ export function VehicleCard({
   className,
   compact = false,
 }: {
-  v: Vehicle;
+  v: VehicleSummary;
   className?: string;
   compact?: boolean;
 }) {
@@ -193,14 +194,15 @@ export function VehicleCard({
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-brand-50 to-white">
-        <img
+        <Img
           src={cardImage(v)}
           alt={`Ashok Leyland ${v.name}`}
           loading="lazy"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-foreground backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground backdrop-blur">
           {v.categoryLabel}
         </span>
         <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-foreground opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100">
@@ -222,18 +224,14 @@ export function VehicleCard({
           )}
         </p>
         {specs.length > 0 && (
-          <dl
-            className={cn(
-              "mt-5 grid gap-3 border-t border-border pt-4",
-              specs.length === 3 ? "grid-cols-3" : "grid-cols-2",
-            )}
-          >
+          // columns at least ~96px wide: 3 across on wide cards, wraps on narrow phones so labels never break
+          <dl className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-3 border-t border-border pt-4">
             {specs.map((s) => (
               <div key={s.label} className="min-w-0">
-                <dt className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                <dt className="break-words text-[11px] font-semibold uppercase leading-tight tracking-[0.04em] text-muted-foreground">
                   {s.label.toLowerCase()}
                 </dt>
-                <dd className="mt-1 truncate font-display text-sm font-semibold text-foreground">
+                <dd className="mt-1 break-words font-display text-sm font-semibold leading-snug text-foreground">
                   {s.value}
                   {s.unit && (
                     <span className="ml-0.5 text-xs font-medium text-muted-foreground">
@@ -273,7 +271,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-navy pb-16 pt-32 text-white md:pb-24 md:pt-40">
       {image && (
-        <img
+        <Img
           src={image}
           alt=""
           className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover opacity-55"
@@ -318,7 +316,10 @@ export function Breadcrumbs({
     >
       <Link
         to="/"
-        className={cn("transition-colors", light ? "hover:text-white" : "hover:text-foreground")}
+        className={cn(
+          "-mx-1.5 inline-block px-1.5 py-2 transition-colors",
+          light ? "hover:text-white" : "hover:text-foreground",
+        )}
       >
         Home
       </Link>
@@ -329,7 +330,7 @@ export function Breadcrumbs({
             <Link
               to={it.to}
               className={cn(
-                "transition-colors",
+                "-mx-1.5 inline-block px-1.5 py-2 transition-colors",
                 light ? "hover:text-white" : "hover:text-foreground",
               )}
             >

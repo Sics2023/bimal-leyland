@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { IMG } from "@/data/content";
-import { SEGMENTS, VEHICLES, type SegmentKey } from "@/lib/vehicles";
+import { SEGMENTS, type SegmentKey } from "@/lib/vehicles";
+import { VEHICLE_DATA as VEHICLES } from "@/lib/vehicle-data";
 import { PageHero } from "@/components/site/kit";
 import { Lightbox } from "@/components/site/Lightbox";
+import { Img } from "@/components/site/Img";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -62,17 +64,19 @@ function Gallery() {
               </button>
             ))}
           </div>
-          <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          {/* 2 columns even on phones, so the page isn't one very long strip */}
+          <div className="mt-8 columns-2 gap-2 sm:gap-4 lg:columns-3 [&>*]:mb-2 sm:[&>*]:mb-4">
             {items.map((it, i) => (
               <button
                 key={it.src}
                 onClick={() => setOpen(i)}
                 className="group relative block w-full overflow-hidden rounded-2xl bg-navy"
               >
-                <img
+                <Img
                   src={it.src}
                   alt={`Ashok Leyland ${it.name}`}
                   loading="lazy"
+                  sizes="(min-width: 1024px) 33vw, 50vw"
                   className="w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-navy/80 via-transparent to-transparent p-4 opacity-0 transition group-hover:opacity-100">

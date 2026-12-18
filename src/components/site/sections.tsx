@@ -19,6 +19,7 @@ import { openAssistant, openEnquiry } from "@/lib/events";
 import { IMG, TESTIMONIALS, VIDEOS } from "@/data/content";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading, btn } from "@/components/site/kit";
+import { Img } from "@/components/site/Img";
 
 /* ───────────── FAQ ───────────── */
 export function FaqSection({
@@ -192,7 +193,7 @@ export function VideoStories() {
                   </span>
                 </span>
                 <span>
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-sky">
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-sky">
                     {v.tag}
                   </span>
                   <span className="mt-1 block text-sm font-semibold leading-snug">{v.title}</span>
@@ -221,9 +222,14 @@ export function Reviews({ limit }: { limit?: number }) {
             </Link>
           }
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* phones: swipe sideways through the reviews instead of a very long stack */}
+        <div className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {list.map((t, i) => (
-            <Reveal key={t.name} delay={(i % 3) * 90}>
+            <Reveal
+              key={t.name}
+              delay={(i % 3) * 90}
+              className="w-[85%] shrink-0 snap-center md:w-auto"
+            >
               <figure className="relative flex h-full flex-col rounded-3xl border border-border bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
                 <Quote className="absolute right-6 top-6 h-10 w-10 text-brand-100" />
                 <div className="flex gap-0.5 text-amber-400">
@@ -407,10 +413,11 @@ export function AfterSales() {
                 to={a.to}
                 className="group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-navy p-6 text-white"
               >
-                <img
+                <Img
                   src={a.img}
                   alt=""
                   loading="lazy"
+                  sizes="(min-width: 768px) 66vw, 100vw"
                   className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent" />

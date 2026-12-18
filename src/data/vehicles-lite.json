@@ -1,0 +1,1084 @@
+{
+  "fetchedAt": "2026-12-09T02:47:26.178Z",
+  "vehicles": [
+    {
+      "slug": "partner-super",
+      "name": "Partner Super",
+      "category": "icv-trucks",
+      "categoryLabel": "ICV Trucks",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1.-Partner-Super_Icon_179x162.png",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Partner-Super_Top-Banner_1440x620.png",
+      "priceFrom": 19.5,
+      "keySpecs": [
+        { "label": "GVW", "value": "9.15 - 11.28", "unit": "T" },
+        { "label": "ENGINE", "value": "ZD30", "unit": "" },
+        { "label": "TRANSMISSION", "value": "6", "unit": "Speed OD" },
+        { "label": "LOADING SPAN", "value": "4.3 to 6.8", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "PARTNER SUPER 914", "priceLakh": 19.5 },
+        { "name": "PARTNER SUPER 1014", "priceLakh": 20.2 },
+        { "name": "PARTNER SUPER 1114", "priceLakh": 21 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Partner-Super_Top-Banner_1440x620.png",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Partner-Super_Top-Banner_1440x620.png"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Partner-Super_Top-Banner_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Partner-Super_Right-Iso_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Partner-Super_Left-Iso_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Partner-Super_Front_1440x620.png"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "9.15 - 11.28 T",
+        "seats": null,
+        "power": "104 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "ecomet-star",
+      "name": "ecomet STAR",
+      "category": "icv-trucks",
+      "categoryLabel": "ICV Trucks",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/2.-ecomet-STAR_Icon_179x162.png",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ecomet-STAR-1815_1440x620.png",
+      "priceFrom": 21.5,
+      "keySpecs": [
+        { "label": "GVW", "value": "11.4 - 18.49", "unit": "T" },
+        { "label": "ENGINE", "value": "H", "unit": "series 4-cylinder" },
+        { "label": "CABIN", "value": "2", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "3.7 to 9.75", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "ecomet 1915", "priceLakh": 28 },
+        { "name": "ecomet 1815+ HE", "priceLakh": 27 },
+        { "name": "ecomet 1615", "priceLakh": 25.5 },
+        { "name": "ecomet 1415 HE", "priceLakh": 24 },
+        { "name": "ecomet 1215 HE", "priceLakh": 22.5 },
+        { "name": "ecomet 1015 HE", "priceLakh": 21.5 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ecomet-STAR-1815_1440x620.png",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ecomet-STAR-1815_1440x620.png"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ecomet-STAR-1815_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Front_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RH-Iso_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RH-Side_1440x620.png"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "11.4 - 18.49 T",
+        "seats": null,
+        "power": "110 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "boss",
+      "name": "BOSS",
+      "category": "icv-trucks",
+      "categoryLabel": "ICV Trucks",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/3.-BOSS_Icon_179x162.png",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sab-ka-BOSS_Brown_1440x620.png",
+      "priceFrom": 22,
+      "keySpecs": [
+        { "label": "GVW", "value": "11.4 - 18.49", "unit": "T" },
+        { "label": "ENGINE", "value": "H", "unit": "series 4-cylinder" },
+        { "label": "CABIN", "value": "2", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "4.3 to 9.75", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "BOSS 1915", "priceLakh": 28.7 },
+        { "name": "BOSS 1815", "priceLakh": 27.7 },
+        { "name": "BOSS 1615", "priceLakh": 26.2 },
+        { "name": "BOSS 1415", "priceLakh": 24.7 },
+        { "name": "BOSS 1215", "priceLakh": 23.5 },
+        { "name": "BOSS 1115 HE", "priceLakh": 22 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sab-ka-BOSS_Brown_1440x620.png",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sab-ka-BOSS_Brown_1440x620.png"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sab-ka-BOSS_Brown_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Boss-Gallery_Brown-Front_1440x620_3.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Boss-Gallery_Brown-Front_1440x620_2.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Boss-Gallery_Brown-Front_1440x620_1.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Boss-Gallery_Brown-Front_1440x620.png"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "11.4 - 18.49 T",
+        "seats": null,
+        "power": "110 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "icv-tippers",
+      "name": "ICV Tippers",
+      "category": "icv-trucks",
+      "categoryLabel": "ICV Trucks",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4.-ICV-Tipper_Icon_179x162.png",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ICV-Tipper-Range_1440x620.png",
+      "priceFrom": 23,
+      "keySpecs": [
+        { "label": "GVW", "value": "11 - 16", "unit": "T" },
+        { "label": "ENGINE", "value": "H", "unit": "series 4-cylinder" },
+        { "label": "CABIN", "value": "2", "unit": "options" },
+        { "label": "BODY CAPACITY", "value": "5 to 8.5", "unit": "CBM" }
+      ],
+      "variants": [
+        { "name": "BOSS 1115TB", "priceLakh": 23.7 },
+        { "name": "ecomet 1615TE", "priceLakh": 30.5 },
+        { "name": "ecomet 1415TE", "priceLakh": 28 },
+        { "name": "ecomet 1215TE", "priceLakh": 26 },
+        { "name": "ecomet 1015TE", "priceLakh": 23 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ICV-Tipper-Range_1440x620.png",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ICV-Tipper-Range_1440x620.png"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/ICV-Tipper-Range_1440x620.png",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Boss-Tipper_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Boss-Tipper_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/Ecomet-Tipper-2.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "11 - 16 T",
+        "seats": null,
+        "power": "110 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "avtr-4525h-dtla",
+      "name": "AVTR 4525H DTLA",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-1.jpg",
+      "priceFrom": 49.7,
+      "keySpecs": [
+        { "label": "GVW", "value": "35 - 45", "unit": "T" },
+        { "label": "Engine", "value": "1", "unit": "Option" },
+        { "label": "Cabin", "value": "3", "unit": "Options" },
+        { "label": "Loading Span", "value": "8.7 to 9.7", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-1-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-5.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4525H-DTLA-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "35 - 45 T",
+        "seats": null,
+        "power": "184kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "avtr-4925h-dtla",
+      "name": "AVTR 4925H DTLA",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1-1.jpg",
+      "priceFrom": 55.9,
+      "keySpecs": [
+        { "label": "GVW", "value": "49", "unit": "T" },
+        { "label": "Engine", "value": "1", "unit": "Option" },
+        { "label": "Cabin", "value": "3", "unit": "Options" },
+        { "label": "Loading Span", "value": "8.7 to 9.7", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1-2.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-3.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-1-3.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4925H-DTLA-2-3.jpg"
+      ],
+      "facts": { "payload": null, "gvw": "49 T", "seats": null, "power": "184kW", "torque": null }
+    },
+    {
+      "slug": "avtr-4625h-la",
+      "name": "AVTR 4625H LA",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1-1.jpg",
+      "priceFrom": 51.8,
+      "keySpecs": [
+        { "label": "GVW", "value": "46", "unit": "T" },
+        { "label": "Engine", "value": "1", "unit": "Option" },
+        { "label": "Cabin", "value": "3", "unit": "Options" },
+        { "label": "Loading Span", "value": "8.7 to 9.7", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1-2.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-4.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-1-3.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/06/AVTR-4625H-LA-5.jpg"
+      ],
+      "facts": { "payload": null, "gvw": "46 T", "seats": null, "power": "184kW", "torque": null }
+    },
+    {
+      "slug": "haulage-6x4",
+      "name": "Haulage 6X4",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-2820H-1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 38.5,
+      "keySpecs": [
+        { "label": "GVW", "value": "28", "unit": "T" },
+        { "label": "ENGINE", "value": "3", "unit": "options" },
+        { "label": "CABIN", "value": "4", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "7.4 to 8.1", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "AVTR 2825H 6X4", "priceLakh": 41.7 },
+        { "name": "AVTR 2820H 6X4", "priceLakh": 38.5 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/2620-6x2-Truck-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "28 T",
+        "seats": null,
+        "power": "147 kW @ 2400 rpm",
+        "torque": null
+      }
+    },
+    {
+      "slug": "haulage-10x2-gvw-48t",
+      "name": "Haulage 10X2 (GVW 48T)",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4825-HN.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4825-Haulage_N-cabin_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 43.7,
+      "keySpecs": [
+        { "label": "GVW", "value": "42 - 48", "unit": "T" },
+        { "label": "ENGINE", "value": "3", "unit": "options" },
+        { "label": "CABIN", "value": "4", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "7.7 to 9.7", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "AVTR 4825H", "priceLakh": 48.5 },
+        { "name": "AVTR 4225H", "priceLakh": 44.6 },
+        { "name": "AVTR 4220H", "priceLakh": 43.7 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4825-Haulage_N-cabin_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4825-Haulage_N-cabin_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4825-Haulage_N-cabin_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4825-Haulage_N-cabin-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4825-Haulage_N-cabin_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4825-Haulage_N-cabin_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "42 - 48 T",
+        "seats": null,
+        "power": "147 kW @ 2400 rpm",
+        "torque": "700 Nm @ 1200 - 1900 rpm"
+      }
+    },
+    {
+      "slug": "haulage-8x2-gvw-35t",
+      "name": "Haulage 8X2 (GVW 35T)",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-3525H-LA.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4120-DTLA-Truck-1_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 40,
+      "keySpecs": [
+        { "label": "GVW", "value": "35 - 41", "unit": "T" },
+        { "label": "ENGINE", "value": "3", "unit": "options" },
+        { "label": "CABIN", "value": "4", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "7.4 to 9.7", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "AVTR 4120H", "priceLakh": 42 },
+        { "name": "AVTR 3525H LA", "priceLakh": 41.6 },
+        { "name": "AVTR 3520H TS", "priceLakh": 40 },
+        { "name": "AVTR 3520H LA", "priceLakh": 40.5 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4120-DTLA-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4120-DTLA-Truck-1_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4120-DTLA-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4120-DTLA-Truck-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4120-DTLA-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4120-DTLA-Truck-1_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "35 - 41 T",
+        "seats": null,
+        "power": "147 kW @ 2400 rpm",
+        "torque": "700 Nm @ 1200 - 1900 rpm"
+      }
+    },
+    {
+      "slug": "haulage-6x2-gvw-26t-31t",
+      "name": "Haulage 6X2 (GVW 26T - 31T)",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/AVTR-2820H.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 33.2,
+      "keySpecs": [
+        { "label": "GVW", "value": "26 - 31", "unit": "T" },
+        { "label": "ENGINE", "value": "3", "unit": "options" },
+        { "label": "CABIN", "value": "4", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "6.8 to 9.7", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "AVTR 3120H DTLA", "priceLakh": 37 },
+        { "name": "AVTR 2825H", "priceLakh": 34 },
+        { "name": "AVTR 2820H", "priceLakh": 33.3 },
+        { "name": "Cowl 2820H", "priceLakh": 34.4 },
+        { "name": "AVTR 2620H STLA", "priceLakh": 33.2 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/2620-6x2-Truck-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/2620-6x2-Truck-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "26 - 31 T",
+        "seats": null,
+        "power": "147 kW @ 2400 rpm",
+        "torque": "700 Nm @ 1200 - 1900 rpm"
+      }
+    },
+    {
+      "slug": "haulage-4x2-gvw-19t",
+      "name": "Haulage 4X2 (GVW 19T)",
+      "category": "haulage",
+      "categoryLabel": "Haulage Trucks (MAV)",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/BOSS-1920H.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD-2.jpg",
+      "priceFrom": 26.4,
+      "keySpecs": [
+        { "label": "GVW", "value": "18.5", "unit": "T" },
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "Cowl & Cabin", "unit": "options" },
+        { "label": "LOADING SPAN", "value": "6.8 to 9.7", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "AVTR 1920H", "priceLakh": 27.9 },
+        { "name": "BOSS 1920H", "priceLakh": 28.8 },
+        { "name": "Cowl 1920H", "priceLakh": 27.2 },
+        { "name": "Cowl 1916H", "priceLakh": 26.4 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD-2.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD-2.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/1920-HU_HSD_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_1920-HU_HSD.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "18.5 T",
+        "seats": null,
+        "power": "147 kW @ 2400 rpm",
+        "torque": "700 Nm @ 1200 - 1900 rpm"
+      }
+    },
+    {
+      "slug": "8x4-tipper",
+      "name": "8X4 Tipper",
+      "category": "tippers",
+      "categoryLabel": "Tippers & Transit Mixers",
+      "segment": "construction",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-3525T.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_8x4.jpg",
+      "priceFrom": 59.2,
+      "keySpecs": [
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "AXLE", "value": "2", "unit": "options" },
+        { "label": "SUSPENSION", "value": "2", "unit": "options" },
+        { "label": "LOADBODY", "value": "18 to 26", "unit": "CBM" }
+      ],
+      "variants": [
+        { "name": "AVTR 3532T", "priceLakh": 62.1 },
+        { "name": "AVTR 3525T", "priceLakh": 59.2 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_8x4.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_8x4-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_8x4.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_8x4.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_8x4.jpg"
+      ],
+      "facts": { "payload": null, "gvw": null, "seats": null, "power": "184kW", "torque": null }
+    },
+    {
+      "slug": "10x2-tipper",
+      "name": "10X2 Tipper",
+      "category": "tippers",
+      "categoryLabel": "Tippers & Transit Mixers",
+      "segment": "construction",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-4825T.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2.jpg",
+      "priceFrom": 59.4,
+      "keySpecs": [
+        { "label": "ENGINE POWER", "value": "184", "unit": "kW" },
+        { "label": "CLUTCH", "value": "430", "unit": "mm dia." },
+        { "label": "SUSPENSION", "value": "NRS", "unit": "options" },
+        { "label": "LOADBODY", "value": "24 to 29", "unit": "CBM" }
+      ],
+      "variants": [
+        { "name": "AVTR 4225T", "priceLakh": null },
+        { "name": "AVTR 4825T DTLA 10x2", "priceLakh": 59.4 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/02_10x2.jpg"
+      ],
+      "facts": { "payload": null, "gvw": null, "seats": null, "power": "184 kW", "torque": null }
+    },
+    {
+      "slug": "boom-pump",
+      "name": "Boom Pump",
+      "category": "tippers",
+      "categoryLabel": "Tippers & Transit Mixers",
+      "segment": "construction",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-2820-RMC.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+      "priceFrom": 43.6,
+      "keySpecs": [
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "2", "unit": "options" },
+        { "label": "WHEELBASE", "value": "5750", "unit": "mm" },
+        { "label": "SUSPENSION", "value": "2", "unit": "options" }
+      ],
+      "variants": [
+        { "name": "AVTR 2825 Boom Pump", "priceLakh": 47.1 },
+        { "name": "AVTR 2820 Boom Pump", "priceLakh": 43.6 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RMC-Cargo-Cabin-1-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": { "payload": null, "gvw": null, "seats": null, "power": "184 kW", "torque": null }
+    },
+    {
+      "slug": "transit-mixers",
+      "name": "Transit Mixers",
+      "category": "tippers",
+      "categoryLabel": "Tippers & Transit Mixers",
+      "segment": "construction",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/Cargo-2820-RMC.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/backend_wp-content_uploads_2024_03_02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 52.4,
+      "keySpecs": [
+        { "label": "GVW", "value": "28 - 35", "unit": "T" },
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "3", "unit": "option" },
+        { "label": "LOADBODY", "value": "6 to 10", "unit": "CBM" }
+      ],
+      "variants": [
+        { "name": "AVTR 3525 RMC", "priceLakh": 64.7 },
+        { "name": "AVTR 2820 RMC", "priceLakh": 53 },
+        { "name": "Cargo 2820 RMC", "priceLakh": 52.4 },
+        { "name": "AVTR 2825 RMC", "priceLakh": 53.5 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/backend_wp-content_uploads_2024_03_02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/02_RMC-Cargo-Cabin-1_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/backend_wp-content_uploads_2024_03_02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RMC-Cargo-Cabin-1-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/03/02_RMC-Cargo-Cabin-1_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "28 - 35 T",
+        "seats": null,
+        "power": "147 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "10x4-tipper",
+      "name": "10X4 Tipper",
+      "category": "tippers",
+      "categoryLabel": "Tippers & Transit Mixers",
+      "segment": "construction",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2025/11/AVTR-4825T.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+      "priceFrom": 65,
+      "keySpecs": [
+        { "label": "GVW", "value": "48", "unit": "T" },
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "1", "unit": "option" },
+        { "label": "LOADBODY", "value": "18 to 29", "unit": "CBM" }
+      ],
+      "variants": [{ "name": "AVTR 4825T DTLA", "priceLakh": 65 }],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/01_10x4.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/01_10x2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2025/04/02_10x2.jpg"
+      ],
+      "facts": { "payload": null, "gvw": "48 T", "seats": null, "power": "184kW", "torque": null }
+    },
+    {
+      "slug": "tractor-6x4-with-3-axle-trailer",
+      "name": "Tractor 6X4 with 3-axle Trailer",
+      "category": "tractors",
+      "categoryLabel": "Tractor Trailers",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/AVTR-5525A-6X4.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_5525-AU_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 39.8,
+      "keySpecs": [
+        { "label": "GVW", "value": "55", "unit": "T" },
+        { "label": "ENGINE", "value": "3", "unit": "options" },
+        { "label": "CABIN", "value": "N Premium", "unit": "Cabin" },
+        { "label": "TYRE", "value": "2", "unit": "options" }
+      ],
+      "variants": [
+        { "name": "5525", "priceLakh": 39.8 },
+        { "name": "5532 Tractor 6X4", "priceLakh": 45.9 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_5525-AU_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_5525-AU_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_5525-AU_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_5525-AU_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/5525-AU-_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/5525-AU-1.jpg"
+      ],
+      "facts": { "payload": null, "gvw": "55 T", "seats": null, "power": "184 kW", "torque": null }
+    },
+    {
+      "slug": "tractor-4x2-with-3-axle-trailer",
+      "name": "Tractor 4X2 with 3-axle Trailer",
+      "category": "tractors",
+      "categoryLabel": "Tractor Trailers",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/AVTR-5525A-4X2.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 33.5,
+      "keySpecs": [
+        { "label": "GVW", "value": "46 to 55", "unit": "T" },
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "3", "unit": "options" },
+        { "label": "TYRE", "value": "2", "unit": "options" }
+      ],
+      "variants": [
+        { "name": "5525", "priceLakh": 39.8 },
+        { "name": "5532", "priceLakh": 42.2 },
+        { "name": "4620", "priceLakh": 33.5 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4420-HU-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4420-HU-1_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4420-HU-1_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "46 to 55 T",
+        "seats": null,
+        "power": "147 kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "tractor-4x2-with-2-axle-trailer",
+      "name": "Tractor 4X2 with 2-axle Trailer",
+      "category": "tractors",
+      "categoryLabel": "Tractor Trailers",
+      "segment": "trucks",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/AVTR-4020A-4X2.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 32.4,
+      "keySpecs": [
+        { "label": "GVW", "value": "40 to 44", "unit": "T" },
+        { "label": "ENGINE", "value": "2", "unit": "options" },
+        { "label": "CABIN", "value": "4", "unit": "options" },
+        { "label": "TYRE", "value": "2", "unit": "options" }
+      ],
+      "variants": [
+        { "name": "AVTR 4425A", "priceLakh": null },
+        { "name": "AVTR 4420A", "priceLakh": null },
+        { "name": "AVTR 4225A", "priceLakh": null },
+        { "name": "AVTR 4220A", "priceLakh": null },
+        { "name": "AVTR 4020A", "priceLakh": 32.4 },
+        { "name": "AVTR 4020A Car Carrier", "priceLakh": 35 }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4020-AU-new-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_4020-AU-new_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/4020-AU-new_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "40 to 44 T",
+        "seats": null,
+        "power": "147kW",
+        "torque": null
+      }
+    },
+    {
+      "slug": "sunshine",
+      "name": "Sunshine",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-2.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-Desktop-1440x620px.jpg",
+      "priceFrom": 32.3,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "BODY WIDTH", "value": "2200", "unit": "mm" },
+        { "label": "SEATING CAPACITY", "value": "32 - 51", "unit": "nos" }
+      ],
+      "variants": [{ "name": "Sunshine Li", "priceLakh": 32.3 }],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Sunshine-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Sunshine_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "8500",
+        "seats": "32 - 51 nos",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "oyster",
+      "name": "Oyster",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/04/Oyster-zx.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Oyster-ZX_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 34.2,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD" },
+        { "label": "LENGTH", "value": "8-10.3", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Oyster-ZX_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Oyster-ZX_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Oyster-ZX_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/01_Oyster-ZX_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Oyster-ZX_Banner-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "9140 | 11100",
+        "seats": "2x2 27+D HHR I 2x2 34+D HHR | 2x2 39+D HHR | 2x2 42+D HHR",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "oyster-wide",
+      "name": "Oyster Wide",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide-7-Navigation.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Desktop-1.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "LENGTH", "value": "9.9-11.1", "unit": "m" },
+        { "label": "GEAR BOX", "value": "5", "unit": "Speed OD" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Desktop-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Mobile-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-Wide_Desktop-2.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "14000",
+        "seats": "3x2 49+D HHR | 3x2 52+D HHR | 3x2 57+D HHR",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "oyster-max",
+      "name": "Oyster Max",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX-2-Navigation.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Desktop-1.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD" },
+        { "label": "LENGTH", "value": "10.3", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Desktop-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Mobile-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Oyster-MAX_Desktop-2.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "11100",
+        "seats": "3x2 50+D HHR | 3x2 55+D HHR",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "garud-13-5m",
+      "name": "GARUD 13.5M",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M-2.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M_Desktop-1-2.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "ENGINE", "value": "H6 and A4", "unit": "Cylinder" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD and MT" },
+        { "label": "GVW", "value": "19.5", "unit": "T" },
+        { "label": "TCD", "value": "20.7", "unit": "m" }
+      ],
+      "variants": [
+        { "name": "13.5M A4", "priceLakh": null },
+        { "name": "13.5 m Garud H6 4V", "priceLakh": null }
+      ],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M_Desktop-1-2.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M_Mobile-1-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M_Desktop-1-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/13.5-M_Desktop-2-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "19.5 T",
+        "seats": "2X1 - 36+D Sleeper berth, Single door",
+        "power": "185 kW",
+        "torque": "900 Nm"
+      }
+    },
+    {
+      "slug": "15m-garud",
+      "name": "15M Garud",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Desktop-1.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "LENGTH", "value": "15", "unit": "m" },
+        { "label": "PASSENGER CAPACITY", "value": "42+D & 60+D", "unit": "Berth & Seat" },
+        { "label": "GVW", "value": "22.5", "unit": "T" },
+        { "label": "AXLE", "value": "6×2", "unit": "Multi‑Axle" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Desktop-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Mobile-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-3.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Desktop-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2026/04/AL-15M-Driver-ISO-Desktop-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "22.5 T",
+        "seats": "42+D & 60+D Berth & Seat",
+        "power": "185 kW",
+        "torque": "900 Nm"
+      }
+    },
+    {
+      "slug": "lynx-strong",
+      "name": "Lynx Strong",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_2.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "5", "unit": "Speed OD" },
+        { "label": "SUITABLE BODY LENGTH", "value": "9.9-11.1", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_2.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_2.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong_2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/Lynx-strong-02.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "14000",
+        "seats": "3x2 49+D HHR | 3x2 52+D HHR | 3x2 57+D HHR",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "lynx-smart",
+      "name": "Lynx Smart",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart-2-Navigation.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Desktop-1.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "110", "unit": "kW" },
+        { "label": "TORQUE", "value": "450", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD" },
+        { "label": "SUITABLE BODY LENGTH", "value": "8-10.3", "unit": "m" }
+      ],
+      "variants": [{ "name": "Lynx Max", "priceLakh": null }],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Desktop-1.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Mobile-1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart-Gallery.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Desktop-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/Lynx-Smart_Desktop-2.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "9140 | 11100",
+        "seats": "2x2 27+D HHR I 2x2 34+D HHR | 2x2 39+D HHR | 2x2 42+D HHR",
+        "power": "110 kW",
+        "torque": "450 Nm"
+      }
+    },
+    {
+      "slug": "garud-12m",
+      "name": "GARUD 12M",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/10/12-M-1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-2.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "147", "unit": "kW" },
+        { "label": "TORQUE", "value": "700", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD" },
+        { "label": "SUSPENSION", "value": "Air-Air", "unit": "" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-2.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-2_1.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-2.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/11/12-M_Desktop-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "16200",
+        "seats": "2X1 - 30+D Sleeper Berth Single Door",
+        "power": "147 kW",
+        "torque": "700 Nm"
+      }
+    },
+    {
+      "slug": "viking",
+      "name": "Viking",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Viking-Diesel-1.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Viking_Banner-Desktop-1440x620px.jpg",
+      "priceFrom": 33.2,
+      "keySpecs": [
+        { "label": "POWER", "value": "147", "unit": "Kw" },
+        { "label": "MAX TORQUE", "value": "700", "unit": "Nm" },
+        { "label": "GEAR BOX", "value": "6", "unit": "Speed OD" },
+        { "label": "OVERALL LENGTH", "value": "10.9-11.4", "unit": "m" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Viking_Banner-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Viking_Banner-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Viking_Banner-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Viking_Banner-Desktop-1440x620px-1.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Viking-Desktop-1440x620px.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "16200",
+        "seats": "3X2 53+D HHR Single Door | 3X2 58+D HHR Single Door",
+        "power": "147 Kw",
+        "torque": "700 Nm"
+      }
+    },
+    {
+      "slug": "cheetah",
+      "name": "Cheetah",
+      "category": "buses",
+      "categoryLabel": "Buses",
+      "segment": "buses",
+      "thumb": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah.jpg",
+      "card": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah-Desktop-1440x620px.jpg",
+      "priceFrom": null,
+      "keySpecs": [
+        { "label": "POWER", "value": "147", "unit": "kW" },
+        { "label": "MAX TORQUE", "value": "700", "unit": "Nm" },
+        { "label": "OVERALL LENGTH", "value": "8.4-10.2", "unit": "m" },
+        { "label": "APPROACH ANGLE", "value": "19°", "unit": "(Best In Class)" }
+      ],
+      "variants": [],
+      "hero0": {
+        "desktop": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah-Desktop-1440x620px.jpg",
+        "mobile": "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah-Mobile-360x288px.jpg"
+      },
+      "images": [
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/Cheetah-Desktop-1440x620px.jpg",
+        "https://www.ashokleyland.com/backend/wp-content/uploads/2024/02/02_Cheetah_Banner-Desktop-1440x620px-1.jpg"
+      ],
+      "facts": {
+        "payload": null,
+        "gvw": "16200",
+        "seats": "3X2 35+D HHR | 3X2 47+D HHR| 3X2 - 50+D HHR",
+        "power": "147 kW",
+        "torque": "700 Nm"
+      }
+    }
+  ]
+}

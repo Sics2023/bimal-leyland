@@ -6,6 +6,7 @@ import { POSTS } from "@/data/content";
 import { Breadcrumbs } from "@/components/site/kit";
 import { ContactBand } from "@/components/site/blocks";
 import { openEnquiry } from "@/lib/events";
+import { Img } from "@/components/site/Img";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -57,7 +58,7 @@ function Post() {
       </header>
       <div className="bg-navy">
         <div className="container-x max-w-4xl">
-          <img
+          <Img
             src={p.image}
             alt=""
             className="relative top-10 aspect-[16/8] w-full rounded-[2rem] object-cover shadow-lift"
@@ -96,10 +97,11 @@ function Post() {
                   params={{ slug: m.slug }}
                   className="group flex gap-5 rounded-3xl border border-border bg-white p-4 shadow-soft transition hover:shadow-lift"
                 >
-                  <img
+                  <Img
                     src={m.image}
                     alt=""
                     loading="lazy"
+                    sizes="128px"
                     className="h-24 w-32 shrink-0 rounded-2xl object-cover"
                   />
                   <span>

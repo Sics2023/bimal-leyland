@@ -1,6 +1,9 @@
 // Vehicle catalogue. The data comes from the official Ashok Leyland website (see scripts/fetch-ashok-leyland.mjs,
 // `npm run data:refresh`). Categories, ordering and the short copy below are ours.
-import data from "@/data/vehicles.json";
+//
+// Page speed: this module is used on every page (menu, cards), so it only loads the small summary file
+// (vehicles-lite.json). Full specifications live in "@/lib/vehicle-data" -- import that only from pages that need it.
+import data from "@/data/vehicles-lite.json";
 
 export type KeySpec = { label: string; value: string; unit: string };
 export type Vehicle = {
@@ -30,7 +33,27 @@ export type Vehicle = {
 export type SegmentKey = "trucks" | "construction" | "buses";
 export type CategoryKey = "icv-trucks" | "haulage" | "tippers" | "tractors" | "buses";
 
-export const VEHICLES = (data as { vehicles: Vehicle[] }).vehicles;
+/** What every page knows about a vehicle (see scripts/build-vehicle-index.mjs). */
+export type VehicleFacts = Record<"payload" | "gvw" | "seats" | "power" | "torque", string | null>;
+export type VehicleSummary = Pick<
+  Vehicle,
+  | "slug"
+  | "name"
+  | "category"
+  | "categoryLabel"
+  | "segment"
+  | "thumb"
+  | "priceFrom"
+  | "keySpecs"
+  | "variants"
+> & {
+  card: string;
+  hero0: Vehicle["hero"][number] | null;
+  images: string[];
+  facts: VehicleFacts;
+};
+
+export const VEHICLES = (data as { vehicles: VehicleSummary[] }).vehicles;
 export const DATA_FETCHED_AT = (data as { fetchedAt: string }).fetchedAt;
 
 export const SEGMENTS: {
@@ -119,8 +142,9 @@ export const categoryOf = (key: CategoryKey) => CATEGORIES.find((c) => c.key ===
 export const segmentOf = (key: SegmentKey) => SEGMENTS.find((s) => s.key === key)!;
 export const vehiclePath = (v: Pick<Vehicle, "slug">) => `/vehicles/${v.slug}`;
 
-/** Best picture for cards: first hero banner (wide, high quality), else the menu thumbnail. */
-export const cardImage = (v: Vehicle) => v.hero[0]?.desktop || v.gallery[0] || v.thumb;
+/** Best picture for cards: first hero banner (wide, high quality), else a gallery photo, else the menu thumbnail. */
+export const cardImage = (v: VehicleSummary | Vehicle) =>
+  "card" in v ? v.card : v.hero[0]?.desktop || v.gallery[0] || v.thumb;
 
 /** Featured on the home page. */
 export const FEATURED_SLUGS = [
@@ -133,20 +157,9 @@ export const FEATURED_SLUGS = [
   "tractor-6x4-with-3-axle-trailer",
   "viking",
 ];
-export const FEATURED = FEATURED_SLUGS.map(vehicleBySlug).filter(Boolean) as Vehicle[];
+export const FEATURED = FEATURED_SLUGS.map(vehicleBySlug).filter(Boolean) as VehicleSummary[];
 
-export function priceRange(vs: Vehicle[]) {
+export function priceRange(vs: Pick<Vehicle, "priceFrom">[]) {
   const p = vs.map((v) => v.priceFrom).filter((n): n is number => n != null);
   return p.length ? { min: Math.min(...p), max: Math.max(...p) } : null;
-}
-
-/** Plain-language spec lookup used by the advisor and the assistant ("payload", "power", "gvw"...). */
-export function specValue(v: Vehicle, re: RegExp): string | null {
-  const k = v.keySpecs.find((s) => re.test(s.label));
-  if (k) return `${k.value}${k.unit ? " " + k.unit : ""}`.trim();
-  for (const g of v.specs) {
-    const r = g.rows.find((x) => re.test(x.label));
-    if (r) return r.value;
-  }
-  return null;
 }

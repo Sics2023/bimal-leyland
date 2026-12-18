@@ -5,6 +5,7 @@ import { SITE, telHref, waHref } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { IconTile, SectionHeading, btn } from "./kit";
 import { WhatsAppIcon } from "./icons";
+import { Img } from "@/components/site/Img";
 
 type Icon = ComponentType<{ className?: string }>;
 
@@ -52,22 +53,27 @@ export function FeatureGrid({
             <Reveal key={it.title} delay={(i % cols) * 70}>
               <div
                 className={cn(
-                  "group h-full rounded-3xl p-7 transition duration-300 hover:-translate-y-1",
+                  // phones: icon beside the text (compact); from sm: icon on top
+                  "group flex h-full gap-4 rounded-3xl p-5 transition duration-300 hover:-translate-y-1 sm:block sm:p-7",
                   dark
                     ? "bg-white/[0.04] ring-1 ring-white/10 hover:bg-white/[0.07]"
                     : "border border-border bg-white shadow-soft hover:shadow-lift",
                 )}
               >
-                <IconTile icon={it.icon} light={dark} />
-                <h3 className="mt-6 font-display text-lg font-semibold">{it.title}</h3>
-                <p
-                  className={cn(
-                    "mt-2 text-sm leading-relaxed",
-                    dark ? "text-white/65" : "text-muted-foreground",
-                  )}
-                >
-                  {it.text}
-                </p>
+                <IconTile icon={it.icon} light={dark} className="h-11 w-11 sm:h-12 sm:w-12" />
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-semibold sm:mt-6 sm:text-lg">
+                    {it.title}
+                  </h3>
+                  <p
+                    className={cn(
+                      "mt-1 text-sm leading-relaxed sm:mt-2",
+                      dark ? "text-white/65" : "text-muted-foreground",
+                    )}
+                  >
+                    {it.text}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}
@@ -100,7 +106,13 @@ export function SplitFeature({
       <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className={cn("relative", reverse && "lg:order-2")}>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-navy shadow-lift">
-            <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <Img
+              src={image}
+              alt=""
+              loading="lazy"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="h-full w-full object-cover"
+            />
             <span className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
           </div>
           {badge && (

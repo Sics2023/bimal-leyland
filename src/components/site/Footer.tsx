@@ -80,8 +80,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-12 py-14 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.3fr]">
-          <div>
+        {/* phones: brand and "visit us" full width, link columns two across */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.3fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
             <Logo light />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/60">
               The authorised Ashok Leyland dealership from the {SITE.group.name}, serving Assam's
@@ -124,7 +125,7 @@ export function Footer() {
               </ul>
             </div>
           ))}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Visit us</p>
             <ul className="mt-5 space-y-4 text-sm text-white/75">
               <li className="flex gap-3">

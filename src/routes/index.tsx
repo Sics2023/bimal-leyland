@@ -43,6 +43,8 @@ import { Lightbox } from "@/components/site/Lightbox";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, IconTile, SectionHeading, VehicleCard, btn } from "@/components/site/kit";
 import { AfterSales, FaqSection, FindUs, Reviews, VideoStories } from "@/components/site/sections";
+import { Img } from "@/components/site/Img";
+import { imgSrc, imgSrcSet } from "@/lib/img";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,7 +53,16 @@ export const Route = createFileRoute("/")({
       SITE.description,
       IMG.heroTruck,
     ),
-    links: [{ rel: "preload", as: "image", href: IMG.heroTruck, fetchPriority: "high" }],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        href: imgSrc(IMG.heroTruck),
+        imageSrcSet: imgSrcSet(IMG.heroTruck),
+        imageSizes: "100vw",
+        fetchPriority: "high",
+      },
+    ],
     scripts: [faqJsonLd(HOME_FAQS)],
   }),
   component: Home,
@@ -142,7 +153,7 @@ function Hero() {
       aria-roledescription="carousel"
     >
       {SLIDES.map((sl, k) => (
-        <img
+        <Img
           key={sl.img}
           src={sl.img}
           alt=""
@@ -249,14 +260,17 @@ function TrustStrip() {
             <div
               key={label}
               className={cn(
-                "flex items-center gap-4 bg-white px-5 py-5 md:px-6 md:py-6",
+                // phones: icon above the text so nothing gets cut; wider screens: icon beside it
+                "flex flex-col items-start gap-3 bg-white px-4 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-5 md:px-6 md:py-6",
                 k === 4 && "col-span-2 lg:col-span-1",
               )}
             >
-              <IconTile icon={Icon} />
+              <IconTile icon={Icon} className="h-10 w-10 sm:h-12 sm:w-12" />
               <div className="min-w-0">
-                <p className="truncate font-display text-lg font-semibold leading-tight">{value}</p>
-                <p className="truncate text-xs text-muted-foreground">{label}</p>
+                <p className="font-display text-base font-semibold leading-tight sm:text-lg">
+                  {value}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{label}</p>
               </div>
             </div>
           ))}
@@ -306,13 +320,15 @@ function RangeBySegment() {
                   to={s.path}
                   className="group relative flex h-[520px] flex-col justify-end overflow-hidden rounded-[2rem] bg-navy p-7 text-white"
                 >
-                  <img
+                  <Img
                     src={img[s.key]}
                     alt={`Ashok Leyland ${s.label}`}
                     loading="lazy"
+                    sizes="(min-width: 1024px) 33vw, 100vw"
                     className="absolute inset-0 h-full w-full object-cover transition duration-[1.2s] group-hover:scale-110"
                   />
-                  <span className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/0" />
+                  {/* darker behind the text so the small label stays readable over bright skies */}
+                  <span className="absolute inset-0 bg-gradient-to-t from-navy from-15% via-navy/80 via-55% to-navy/0" />
                   <span className="absolute left-7 top-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md ring-1 ring-white/20">
                     <Icon className="h-5 w-5" />
                   </span>
@@ -320,7 +336,7 @@ function RangeBySegment() {
                     {list.length} models
                   </span>
                   <span className="relative">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky [text-shadow:0_1px_8px_rgb(6_22_52/0.8)]">
                       {s.tagline}
                     </span>
                     <span className="mt-2 block font-display text-3xl font-semibold">
@@ -386,7 +402,8 @@ function Featured() {
           sub="Hand-picked models our customers ask about most — tap any vehicle for prices, specs and variants."
         />
         <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex gap-1 rounded-full bg-muted p-1">
+          {/* scrolls sideways on small phones instead of running off the screen */}
+          <div className="no-scrollbar -mx-1 flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
             {[
               { key: "popular" as const, label: "Popular" },
               ...SEGMENTS.map((s) => ({ key: s.key, label: s.label })),
@@ -395,7 +412,7 @@ function Featured() {
                 key={t.key}
                 onClick={() => setTab(t.key)}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-semibold transition",
+                  "shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition",
                   tab === t.key
                     ? "bg-white text-foreground shadow-soft"
                     : "text-muted-foreground hover:text-foreground",
@@ -480,7 +497,7 @@ function WhyBimal() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <Reveal className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-lift">
-            <img
+            <Img
               src={IMG.avtrSunset}
               alt="Ashok Leyland AVTR truck on the highway"
               loading="lazy"
@@ -497,7 +514,7 @@ function WhyBimal() {
             </div>
           </div>
           <div className="absolute -right-4 -top-6 hidden w-48 overflow-hidden rounded-3xl border-4 border-background shadow-lift md:block lg:-right-10">
-            <img
+            <Img
               src={IMG.schoolBus}
               alt=""
               loading="lazy"
@@ -543,7 +560,7 @@ function Legacy() {
   ];
   return (
     <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
-      <img
+      <Img
         src={IMG.plant}
         alt=""
         loading="lazy"
@@ -597,7 +614,7 @@ function AdvisorTeaser() {
       <div className="container-x">
         <Reveal className="relative overflow-hidden rounded-[2.25rem] bg-brand-gradient p-8 text-white shadow-glow md:p-14">
           <div className="bg-grid-dark absolute inset-0 opacity-50" />
-          <img
+          <Img
             src={IMG.tipper}
             alt=""
             loading="lazy"
@@ -621,7 +638,7 @@ function AdvisorTeaser() {
                   key={s}
                   className="flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold ring-1 ring-white/20"
                 >
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-bold text-primary">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-primary">
                     {k + 1}
                   </span>
                   {s}
@@ -787,10 +804,11 @@ function TeamPhotoStack({ onOpen }: { onOpen: (i: number) => void }) {
                   : `translateY(${pos * 16}px) scale(${1 - pos * 0.05})`,
               }}
             >
-              <img
+              <Img
                 src={p.src}
                 alt={`${SITE.name} — ${p.caption} (demo photo)`}
                 loading="lazy"
+                sizes="(min-width: 1024px) 560px, 90vw"
                 className="h-full w-full object-cover"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
@@ -801,7 +819,7 @@ function TeamPhotoStack({ onOpen }: { onOpen: (i: number) => void }) {
                       {p.caption}
                     </span>
                   </span>
-                  <span className="hidden rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white ring-1 ring-white/30 backdrop-blur sm:inline">
+                  <span className="hidden rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white ring-1 ring-white/30 backdrop-blur sm:inline">
                     Trained by Ashok Leyland
                   </span>
                 </span>
@@ -877,7 +895,7 @@ function ServiceEdge() {
       id="service-edge"
       className="relative isolate overflow-hidden bg-navy py-20 text-white md:py-28"
     >
-      <img
+      <Img
         src={WORKSHOP_PHOTO}
         alt=""
         loading="lazy"

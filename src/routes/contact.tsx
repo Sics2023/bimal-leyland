@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, LifeBuoy, Mail, MapPin, Phone } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SITE, telHref, waHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { IMG } from "@/data/content";
@@ -62,7 +63,12 @@ function Contact() {
                   <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {c.k}
                   </span>
-                  <span className="block font-display text-[15px] font-semibold [overflow-wrap:anywhere]">
+                  <span
+                    className={cn(
+                      "block font-display font-semibold [overflow-wrap:anywhere]",
+                      c.v.includes("@") ? "text-[13px] sm:text-[15px]" : "text-[15px]",
+                    )}
+                  >
                     {c.v}
                   </span>
                 </span>
@@ -79,7 +85,7 @@ function Contact() {
               Visit the showroom
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-tight md:text-[2.75rem]">
-              {SITE.address.line1}
+              Our showroom &amp; workshop
             </h2>
             <div className="mt-8 space-y-6">
               <div className="flex gap-4">

@@ -2,7 +2,8 @@
 // src/data/vehicles.json + the dealership details in site.ts), so it never invents a number, price or contact.
 // When a server-side AI is connected later, replace answer() with a call to it and keep this as the offline fallback.
 import { FEATURES, SITE, formatLakh } from "@/lib/site";
-import { CATEGORIES, VEHICLES, specValue, type CategoryKey, type Vehicle } from "@/lib/vehicles";
+import { CATEGORIES, type CategoryKey, type Vehicle } from "@/lib/vehicles";
+import { VEHICLE_DATA as VEHICLES, specValue } from "@/lib/vehicle-data";
 
 export type AssistantAction = {
   label: string;

@@ -9,6 +9,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { IMG } from "@/data/content";
@@ -103,15 +104,24 @@ function About() {
               and goods across the country every day.
             </p>
           </Reveal>
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-4">
+          {/* phones: three short stats in a row, the helpline number on its own full-width row */}
+          <div className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-4">
             {[
               { k: "75+", v: "years of engineering" },
               { k: "10", v: "manufacturing plants" },
               { k: "500+", v: "vehicles made a day" },
               { k: "1800 266 3340", v: "24×7 helpline" },
             ].map((s) => (
-              <div key={s.v} className="bg-navy p-6 md:p-8">
-                <p className="font-display text-2xl font-semibold md:text-4xl">{s.k}</p>
+              <div
+                key={s.v}
+                className={cn(
+                  "bg-navy p-4 sm:p-6 md:p-8",
+                  s.k.length > 8 && "col-span-3 md:col-span-1",
+                )}
+              >
+                <p className="whitespace-nowrap font-display text-xl font-semibold min-[360px]:text-2xl md:text-4xl">
+                  {s.k}
+                </p>
                 <p className="mt-2 text-sm text-white/60">{s.v}</p>
               </div>
             ))}

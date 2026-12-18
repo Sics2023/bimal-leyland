@@ -5,6 +5,7 @@ import { fmtDate } from "@/lib/site";
 import { IMG, POSTS } from "@/data/content";
 import { PageHero } from "@/components/site/kit";
 import { Reveal } from "@/components/site/Reveal";
+import { Img } from "@/components/site/Img";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -42,9 +43,10 @@ function Blog() {
                 className="group grid overflow-hidden rounded-[2rem] border border-border bg-white shadow-soft transition hover:shadow-lift lg:grid-cols-2"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-navy lg:aspect-auto">
-                  <img
+                  <Img
                     src={lead.image}
                     alt=""
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -77,10 +79,11 @@ function Blog() {
                   className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-border bg-white shadow-soft transition hover:-translate-y-1 hover:shadow-lift"
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-navy">
-                    <img
+                    <Img
                       src={p.image}
                       alt=""
                       loading="lazy"
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                   </div>

@@ -131,7 +131,7 @@ function Career() {
                   <h3 className="font-display text-lg font-semibold">{j.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{j.exp}</p>
                 </div>
-                <div className="flex items-center gap-3 text-xs font-semibold">
+                <div className="flex flex-wrap items-center gap-2 whitespace-nowrap text-xs font-semibold sm:gap-3">
                   <span className="rounded-full bg-brand-50 px-3 py-1.5 text-primary">
                     {j.team}
                   </span>
@@ -139,7 +139,7 @@ function Career() {
                   <span className="flex items-center gap-1 rounded-full bg-muted px-3 py-1.5">
                     <MapPin className="h-3 w-3" /> {SITE.address.city}
                   </span>
-                  <span className="ml-2 flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-white transition group-hover:bg-primary">
+                  <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-white transition group-hover:bg-primary sm:ml-2">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

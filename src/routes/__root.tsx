@@ -1,10 +1,12 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
+import soraFont from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
+import manropeFont from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import { SITE } from "@/lib/site";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { FloatingCTAs } from "@/components/site/Floating";
-import { Assistant } from "@/components/site/Assistant";
+import { AssistantLoader } from "@/components/site/AssistantLoader";
 import { EnquiryDialog } from "@/components/site/Enquiry";
 import { RevealSafety } from "@/components/site/Reveal";
 import { btn } from "@/components/site/kit";
@@ -30,12 +32,14 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", sizes: "64x64", href: "/favicon.png" },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://www.ashokleyland.com" },
+      // self-hosted fonts: fetch the two latin files early so text renders in the right font straight away
+      { rel: "preload", as: "font", type: "font/woff2", href: soraFont, crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: manropeFont,
+        crossOrigin: "anonymous",
       },
     ],
     scripts: [
@@ -93,7 +97,7 @@ function RootComponent() {
         <Footer />
       </div>
       <FloatingCTAs />
-      <Assistant />
+      <AssistantLoader />
       <EnquiryDialog />
     </>
   );

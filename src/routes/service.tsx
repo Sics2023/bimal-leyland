@@ -27,6 +27,7 @@ import { ContactBand, FeatureGrid, SplitFeature, Steps } from "@/components/site
 import { FaqSection } from "@/components/site/sections";
 import { EnquiryForm } from "@/components/site/Enquiry";
 import { Reveal } from "@/components/site/Reveal";
+import { Img } from "@/components/site/Img";
 
 const FAQS = [
   {
@@ -373,7 +374,7 @@ function PickupDrop() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-navy shadow-lift">
-            <img
+            <Img
               src={WORKSHOP_PHOTO}
               alt="Technician servicing a vehicle (demo photo)"
               loading="lazy"

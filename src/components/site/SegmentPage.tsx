@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { cn } from "@/lib/utils";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import { formatLakh } from "@/lib/site";
 import {
@@ -13,6 +14,7 @@ import { openEnquiry } from "@/lib/events";
 import { Reveal } from "@/components/site/Reveal";
 import { IconTile, PageHero, SectionHeading, VehicleCard, btn } from "@/components/site/kit";
 import { FaqSection, AfterSales } from "@/components/site/sections";
+import { Img } from "@/components/site/Img";
 
 export type SegmentContent = {
   segment: SegmentKey;
@@ -69,23 +71,26 @@ export function SegmentPage(c: SegmentContent) {
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading eyebrow={seg.tagline} title={c.introTitle} sub={c.intro} />
-            <Reveal className="mt-8 grid grid-cols-3 gap-4">
+            <Reveal className="mt-8 grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 sm:gap-4">
               <Stat value={String(all.length)} label="Models" />
               <Stat
                 value={String(cats.length)}
                 label={cats.length === 1 ? "Category" : "Categories"}
               />
+              {/* narrow phones: the price gets its own full-width row */}
               <Stat
-                value={pr ? formatLakh(pr.min).replace("₹ ", "₹") : "—"}
+                value={pr ? formatLakh(pr.min).replace(/^₹\s/, "₹") : "—"}
                 label="Starting price*"
+                className="col-span-2 min-[400px]:col-span-1"
               />
             </Reveal>
           </div>
           <Reveal delay={120}>
-            <img
+            <Img
               src={c.sideImage}
               alt=""
               loading="lazy"
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-lift"
             />
           </Reveal>
@@ -150,10 +155,17 @@ export function SegmentPage(c: SegmentContent) {
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label, className }: { value: string; label: string; className?: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-white p-4 shadow-soft">
-      <p className="font-display text-2xl font-semibold">{value}</p>
+    <div
+      className={cn(
+        "min-w-0 rounded-2xl border border-border bg-white p-3 shadow-soft sm:p-4",
+        className,
+      )}
+    >
+      <p className="whitespace-nowrap font-display text-base font-semibold min-[400px]:text-lg sm:text-2xl">
+        {value}
+      </p>
       <p className="mt-1 text-xs text-muted-foreground">{label}</p>
     </div>
   );

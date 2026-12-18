@@ -85,7 +85,7 @@ function AllVehicles() {
         <div className="container-x">
           <Reveal className="rounded-3xl border border-border bg-white p-4 shadow-soft md:p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-              <div className="flex gap-1 overflow-x-auto rounded-full bg-muted p-1">
+              <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-muted p-1">
                 <Seg active={!seg} onClick={() => setSeg(undefined)}>
                   All
                 </Seg>
@@ -127,7 +127,7 @@ function AllVehicles() {
                   key={c.key}
                   onClick={() => setCat(cat === c.key ? undefined : c.key)}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
+                    "rounded-full px-4 py-2.5 text-xs font-semibold transition",
                     cat === c.key
                       ? "bg-foreground text-white"
                       : "bg-muted text-foreground/80 hover:bg-border",

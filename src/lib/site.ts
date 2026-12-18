@@ -73,7 +73,8 @@ export function sendWhatsAppLead(title: string, fields: Record<string, string | 
 export const formatLakh = (n: number | null | undefined) =>
   n == null
     ? "Price on request"
-    : `₹ ${n.toLocaleString("en-IN", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} L`;
+    : // non-breaking spaces: "₹ 25.50 L" never splits across two lines
+      `₹\u00a0${n.toLocaleString("en-IN", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}\u00a0L`;
 
 export const fmtDate = (d: string) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });

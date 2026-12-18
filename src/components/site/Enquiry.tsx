@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Phone, Send, ShieldCheck, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { FEATURES, SITE, sendWhatsAppLead, telHref } from "@/lib/site";
 import { VEHICLES, CATEGORIES } from "@/lib/vehicles";
@@ -209,82 +208,67 @@ export function EnquiryDialog() {
     };
   }, [open]);
 
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[200] flex items-end justify-center p-0 sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          <div
-            className="absolute inset-0 bg-navy/60 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Talk to Bimal Auto Commercial Private Limited"
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 40, opacity: 0 }}
-            transition={{ type: "spring", damping: 26, stiffness: 260 }}
-            className="relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl md:grid-cols-[0.85fr_1.15fr]"
-          >
-            <div className="relative hidden overflow-hidden bg-navy p-8 text-white md:block">
-              <div className="bg-grid-dark absolute inset-0 opacity-60" />
-              <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/50 blur-3xl" />
-              <div className="relative">
-                <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-sky">
-                  Talk to us
-                </p>
-                <h3 className="mt-4 font-display text-3xl font-semibold leading-tight">
-                  The right vehicle starts with one conversation.
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-white/70">
-                  Tell us about your route and load. A Bimal Auto Commercial Private Limited product
-                  expert will call you back with the right model, on-road price and finance options.
-                </p>
-                <div className="mt-8 space-y-3">
-                  <a
-                    href={telHref()}
-                    className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold ring-1 ring-white/10 transition hover:bg-white/15"
-                  >
-                    <Phone className="h-4 w-4 text-sky" /> {SITE.phone}
-                  </a>
-                  <a
-                    href={`https://wa.me/${SITE.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold ring-1 ring-white/10 transition hover:bg-white/15"
-                  >
-                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
-                  </a>
-                </div>
-              </div>
+  return open ? (
+    <div className="fixed inset-0 z-[200] flex items-end justify-center p-0 animate-in fade-in duration-200 sm:items-center sm:p-6">
+      <div
+        className="absolute inset-0 bg-navy/60 backdrop-blur-sm"
+        onClick={() => setOpen(false)}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Talk to Bimal Auto Commercial Private Limited"
+        className="relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl animate-in slide-in-from-bottom-8 duration-300 sm:rounded-3xl md:grid-cols-[0.85fr_1.15fr]"
+      >
+        <div className="relative hidden overflow-hidden bg-navy p-8 text-white md:block">
+          <div className="bg-grid-dark absolute inset-0 opacity-60" />
+          <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/50 blur-3xl" />
+          <div className="relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-sky">Talk to us</p>
+            <h3 className="mt-4 font-display text-3xl font-semibold leading-tight">
+              The right vehicle starts with one conversation.
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-white/70">
+              Tell us about your route and load. A Bimal Auto Commercial Private Limited product
+              expert will call you back with the right model, on-road price and finance options.
+            </p>
+            <div className="mt-8 space-y-3">
+              <a
+                href={telHref()}
+                className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold ring-1 ring-white/10 transition hover:bg-white/15"
+              >
+                <Phone className="h-4 w-4 text-sky" /> {SITE.phone}
+              </a>
+              <a
+                href={`https://wa.me/${SITE.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold ring-1 ring-white/10 transition hover:bg-white/15"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
+              </a>
             </div>
-            <div className="p-6 sm:p-8">
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-2xl font-semibold">{kind}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    We usually respond within a few working hours.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted transition hover:bg-border"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <EnquiryForm defaultKind={kind} defaultVehicle={vehicle} />
+          </div>
+        </div>
+        <div className="p-6 sm:p-8">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <h3 className="font-display text-2xl font-semibold">{kind}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                We usually respond within a few working hours.
+              </p>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted transition hover:bg-border"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <EnquiryForm defaultKind={kind} defaultVehicle={vehicle} />
+        </div>
+      </div>
+    </div>
+  ) : null;
 }

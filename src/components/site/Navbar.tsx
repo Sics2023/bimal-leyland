@@ -1,5 +1,4 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -14,6 +13,7 @@ import {
 } from "@/lib/vehicles";
 import { openEnquiry } from "@/lib/events";
 import { Logo } from "@/components/site/kit";
+import { Img } from "@/components/site/Img";
 
 const ALL_NAV = [
   { label: "Home", to: "/" },
@@ -68,7 +68,7 @@ export function Navbar() {
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100]">
+    <header className="fixed inset-x-0 top-0 z-[130]">
       <div
         className={cn(
           "transition-all duration-500",
@@ -124,33 +124,25 @@ export function Navbar() {
                   className={cn("h-3.5 w-3.5 transition-transform", more && "rotate-180")}
                 />
               </button>
-              <AnimatePresence>
-                {more && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute right-0 top-full mt-3 w-72 overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-lift"
-                  >
-                    {MORE.map((m) => (
-                      <Link
-                        key={m.to}
-                        to={m.to}
-                        className="group flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-brand-50"
-                      >
-                        <span>
-                          <span className="block text-sm font-semibold text-foreground">
-                            {m.label}
-                          </span>
-                          <span className="block text-xs text-muted-foreground">{m.note}</span>
+              {more && (
+                <div className="absolute right-0 top-full mt-3 w-72 overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-lift animate-in fade-in slide-in-from-bottom-2 duration-200">
+                  {MORE.map((m) => (
+                    <Link
+                      key={m.to}
+                      to={m.to}
+                      className="group flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-brand-50"
+                    >
+                      <span>
+                        <span className="block text-sm font-semibold text-foreground">
+                          {m.label}
                         </span>
-                        <ArrowRight className="h-4 w-4 -translate-x-1 text-primary opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                        <span className="block text-xs text-muted-foreground">{m.note}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 -translate-x-1 text-primary opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           </nav>
 
@@ -187,11 +179,9 @@ export function Navbar() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {mega && (
-          <MegaMenu onEnter={() => hover(setMega, true)} onLeave={() => hover(setMega, false)} />
-        )}
-      </AnimatePresence>
+      {mega && (
+        <MegaMenu onEnter={() => hover(setMega, true)} onLeave={() => hover(setMega, false)} />
+      )}
       <MobileMenu open={mobile} onClose={() => setMobile(false)} isActive={isActive} />
     </header>
   );
@@ -217,18 +207,14 @@ function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
   const c = CATEGORIES.find((x) => x.key === cat)!;
   const seg = SEGMENTS.find((s) => s.key === c.segment)!;
   return (
-    <motion.div
+    <div
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.2 }}
-      className="absolute inset-x-0 top-full border-b border-border bg-white shadow-[0_40px_80px_-40px_rgb(11_21_48/0.45)]"
+      className="absolute inset-x-0 top-full border-b border-border bg-white shadow-[0_40px_80px_-40px_rgb(11_21_48/0.45)] animate-in fade-in slide-in-from-top-2 duration-200"
     >
       <div className="container-x grid grid-cols-[280px_1fr] gap-10 py-8">
         <div>
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.28em] text-primary">
+          <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.28em] text-primary">
             Browse by category
           </p>
           <ul className="space-y-0.5">
@@ -251,7 +237,7 @@ function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
                     {x.label}
                     <span
                       className={cn(
-                        "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                        "rounded-full px-2 py-0.5 text-[11px] font-bold",
                         cat === x.key ? "bg-primary text-white" : "bg-muted text-muted-foreground",
                       )}
                     >
@@ -296,10 +282,11 @@ function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
                 className="group overflow-hidden rounded-2xl border border-border bg-white transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-muted">
-                  <img
+                  <Img
                     src={v.thumb || cardImage(v)}
                     alt=""
                     loading="lazy"
+                    sizes="200px"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -314,7 +301,7 @@ function MegaMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -334,104 +321,89 @@ function MobileMenu({
       document.body.style.overflow = "";
     };
   }, [open]);
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[150] xl:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          <div className="absolute inset-0 bg-navy/60 backdrop-blur-sm" onClick={onClose} />
-          <motion.aside
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white"
+  return open ? (
+    <div className="fixed inset-0 z-[150] animate-in fade-in duration-200 xl:hidden">
+      <div className="absolute inset-0 bg-navy/60 backdrop-blur-sm" onClick={onClose} />
+      <aside className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-white animate-in slide-in-from-right duration-300">
+        <div className="flex h-[72px] items-center justify-between border-b border-border px-5">
+          <Logo />
+          <button
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-muted"
           >
-            <div className="flex h-[72px] items-center justify-between border-b border-border px-5">
-              <Logo />
-              <button
-                onClick={onClose}
-                aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-muted"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile">
-              {NAV.map((item) =>
-                "mega" in item ? (
-                  <div key={item.label} className="border-b border-border/60 pb-2">
-                    <Link to={item.to} className={mobCls(isActive(item.to))}>
-                      All vehicles
-                    </Link>
-                    {CATEGORIES.map((c) => (
-                      <div key={c.key}>
-                        <button
-                          type="button"
-                          onClick={() => setOpenCat((o) => (o === c.key ? null : c.key))}
-                          className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-foreground/80"
-                        >
-                          {c.label}
-                          <ChevronDown
-                            className={cn("h-4 w-4 transition", openCat === c.key && "rotate-180")}
-                          />
-                        </button>
-                        {openCat === c.key && (
-                          <div className="mb-2 ml-4 grid gap-0.5 border-l border-border pl-3">
-                            {VEHICLES.filter((v) => v.category === c.key).map((v) => (
-                              <Link
-                                key={v.slug}
-                                to={vehiclePath(v)}
-                                className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
-                              >
-                                {v.name}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile">
+          {NAV.map((item) =>
+            "mega" in item ? (
+              <div key={item.label} className="border-b border-border/60 pb-2">
+                <Link to={item.to} className={mobCls(isActive(item.to))}>
+                  All vehicles
+                </Link>
+                {CATEGORIES.map((c) => (
+                  <div key={c.key}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenCat((o) => (o === c.key ? null : c.key))}
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-foreground/80"
+                    >
+                      {c.label}
+                      <ChevronDown
+                        className={cn("h-4 w-4 transition", openCat === c.key && "rotate-180")}
+                      />
+                    </button>
+                    {openCat === c.key && (
+                      <div className="mb-2 ml-4 grid gap-0.5 border-l border-border pl-3">
+                        {VEHICLES.filter((v) => v.category === c.key).map((v) => (
+                          <Link
+                            key={v.slug}
+                            to={vehiclePath(v)}
+                            className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            {v.name}
+                          </Link>
+                        ))}
                       </div>
-                    ))}
+                    )}
                   </div>
-                ) : (
-                  <Link key={item.label} to={item.to} className={mobCls(isActive(item.to))}>
-                    {item.label}
-                  </Link>
-                ),
-              )}
-              <div className="mt-2 border-t border-border/60 pt-2">
-                {MORE.map((m) => (
-                  <Link key={m.to} to={m.to} className={mobCls(isActive(m.to))}>
-                    {m.label}
-                  </Link>
                 ))}
               </div>
-            </nav>
-            <div className="grid grid-cols-2 gap-2 border-t border-border p-4">
-              <a
-                href={telHref()}
-                className="flex items-center justify-center gap-2 rounded-full bg-muted py-3 text-sm font-semibold"
-              >
-                <Phone className="h-4 w-4" /> Call
-              </a>
-              <button
-                onClick={() => {
-                  onClose();
-                  openEnquiry({ kind: "General enquiry" });
-                }}
-                className="rounded-full bg-primary py-3 text-sm font-semibold text-white"
-              >
-                Talk to us
-              </button>
-            </div>
-          </motion.aside>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+            ) : (
+              <Link key={item.label} to={item.to} className={mobCls(isActive(item.to))}>
+                {item.label}
+              </Link>
+            ),
+          )}
+          <div className="mt-2 border-t border-border/60 pt-2">
+            {MORE.map((m) => (
+              <Link key={m.to} to={m.to} className={mobCls(isActive(m.to))}>
+                {m.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <div className="grid grid-cols-2 gap-2 border-t border-border p-4">
+          <a
+            href={telHref()}
+            className="flex items-center justify-center gap-2 rounded-full bg-muted py-3 text-sm font-semibold"
+          >
+            <Phone className="h-4 w-4" /> Call
+          </a>
+          <button
+            onClick={() => {
+              onClose();
+              openEnquiry({ kind: "General enquiry" });
+            }}
+            className="rounded-full bg-primary py-3 text-sm font-semibold text-white"
+          >
+            Talk to us
+          </button>
+        </div>
+      </aside>
+    </div>
+  ) : null;
 }
 
 const mobCls = (active: boolean) =>

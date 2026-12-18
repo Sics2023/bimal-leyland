@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect } from "react";
+import { imgSrc } from "@/lib/img";
 
 export function Lightbox({
   images,
@@ -63,7 +64,7 @@ export function Lightbox({
       )}
       <img
         key={index}
-        src={images[index]}
+        src={imgSrc(images[index], 1600)}
         alt={alt}
         className="max-h-[85vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl animate-in zoom-in-95 duration-300"
       />

@@ -19,11 +19,14 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLd, pageMeta } from "@/lib/seo";
 import {
   VEHICLES,
   segmentOf,
-  specValue,
-  vehicleBySlug,
+  vehicleBySlug as vehicleSummary,
   vehiclePath,
   type Vehicle,
+  type VehicleFacts,
 } from "@/lib/vehicles";
+// Full data is only used inside the page component, which loads as its own file. The loader and <head> use the
+// small summary, so the full vehicle data never lands in the file every page downloads.
+import { specValue, vehicleData as vehicleBySlug } from "@/lib/vehicle-data";
 import { openEnquiry } from "@/lib/events";
 import { Reveal } from "@/components/site/Reveal";
 import { Breadcrumbs, Eyebrow, SectionHeading, VehicleCard, btn } from "@/components/site/kit";
@@ -32,22 +35,48 @@ import { EmiCalculator } from "@/components/site/EmiCalculator";
 import { FaqSection } from "@/components/site/sections";
 import { Lightbox } from "@/components/site/Lightbox";
 import { WhatsAppIcon } from "@/components/site/icons";
+import { Img } from "@/components/site/Img";
+import { imgSrc, imgSrcSet } from "@/lib/img";
 
 export const Route = createFileRoute("/vehicles/$slug")({
   loader: ({ params }) => {
-    const v = vehicleBySlug(params.slug);
+    const v = vehicleSummary(params.slug);
     if (!v) throw notFound();
     return { slug: v.slug };
   },
   head: ({ loaderData }) => {
-    const v = loaderData ? vehicleBySlug(loaderData.slug) : undefined;
+    const v = loaderData ? vehicleSummary(loaderData.slug) : undefined;
     if (!v) return {};
     const desc = `Ashok Leyland ${v.name}${v.priceFrom != null ? ` from ${formatLakh(v.priceFrom)}* ex-showroom` : ""}. ${v.keySpecs
       .slice(0, 3)
       .map((s) => `${s.label.toLowerCase()} ${s.value}${s.unit ? " " + s.unit : ""}`)
       .join(", ")}. Variants, full specifications, finance and test drive at ${SITE.name}, Assam.`;
+    const h = v.hero0;
     return {
-      meta: pageMeta(`Ashok Leyland ${v.name} — Price, Specs & Variants`, desc, v.hero[0]?.desktop),
+      meta: pageMeta(`Ashok Leyland ${v.name} — Price, Specs & Variants`, desc, h?.desktop),
+      // the first hero photo is the biggest thing on screen: fetch the right-size copy straight away
+      links: h
+        ? [
+            {
+              rel: "preload",
+              as: "image",
+              href: imgSrc(h.mobile),
+              imageSrcSet: imgSrcSet(h.mobile),
+              imageSizes: "100vw",
+              media: "(max-width: 767px)",
+              fetchPriority: "high",
+            },
+            {
+              rel: "preload",
+              as: "image",
+              href: imgSrc(h.desktop, 1600),
+              imageSrcSet: imgSrcSet(h.desktop),
+              imageSizes: "100vw",
+              media: "(min-width: 768px)",
+              fetchPriority: "high",
+            },
+          ]
+        : [],
       scripts: [
         jsonLd({
           "@context": "https://schema.org",
@@ -55,7 +84,7 @@ export const Route = createFileRoute("/vehicles/$slug")({
           name: `Ashok Leyland ${v.name}`,
           brand: { "@type": "Brand", name: "Ashok Leyland" },
           category: v.categoryLabel,
-          image: [v.hero[0]?.desktop, ...v.gallery].filter(Boolean),
+          image: v.images,
           description: desc,
           ...(v.priceFrom != null
             ? {
@@ -74,14 +103,14 @@ export const Route = createFileRoute("/vehicles/$slug")({
           { name: segmentOf(v.segment).label, path: segmentOf(v.segment).path },
           { name: v.name, path: vehiclePath(v) },
         ]),
-        faqJsonLd(vehicleFaqs(v)),
+        faqJsonLd(vehicleFaqs(v, v.facts)),
       ],
     };
   },
   component: VehiclePage,
 });
 
-function vehicleFaqs(v: Vehicle) {
+function vehicleFaqs(v: Pick<Vehicle, "name" | "priceFrom" | "variants">, facts: VehicleFacts) {
   const faqs: { q: string; a: string }[] = [];
   const priced = v.variants.filter((x) => x.priceLakh != null);
   faqs.push({
@@ -91,29 +120,29 @@ function vehicleFaqs(v: Vehicle) {
         ? `The ${v.name} starts at ${formatLakh(v.priceFrom)} (ex-showroom, as listed by Ashok Leyland)${priced.length > 1 ? `, with ${priced.length} priced variants up to ${formatLakh(Math.max(...priced.map((x) => x.priceLakh!)))}` : ""}. The on-road price in Assam adds registration, insurance and taxes — contact ${SITE.name} for an exact quote.`
         : `Ashok Leyland shares the ${v.name} price on request. Contact ${SITE.name} for the latest ex-showroom and on-road price in Assam.`,
   });
-  const payload = specValue(v, /payload/i);
+  const payload = facts.payload;
   if (payload)
     faqs.push({
       q: `What is the payload of the ${v.name}?`,
       a: `The ${v.name} has a payload capacity of ${payload}, as specified by Ashok Leyland. Actual payload depends on the variant and load body.`,
     });
-  const gvw = specValue(v, /gvw/i);
+  const gvw = facts.gvw;
   if (gvw)
     faqs.push({
       q: `What is the GVW of the ${v.name}?`,
       a: `The ${v.name} is offered with a gross vehicle weight of ${gvw}.`,
     });
-  const seats = specValue(v, /seat|passenger/i);
+  const seats = facts.seats;
   if (seats)
     faqs.push({
       q: `How many people can the ${v.name} seat?`,
       a: `The ${v.name} seating is ${seats}.`,
     });
-  const power = specValue(v, /power/i);
+  const power = facts.power;
   if (power)
     faqs.push({
       q: `How powerful is the ${v.name}?`,
-      a: `The ${v.name} produces ${power}${specValue(v, /torque/i) ? ` with ${specValue(v, /torque/i)} of torque` : ""}.`,
+      a: `The ${v.name} produces ${power}${facts.torque ? ` with ${facts.torque} of torque` : ""}.`,
     });
   if (v.variants.length)
     faqs.push({
@@ -157,7 +186,7 @@ function VehiclePage() {
           3 - related.length,
         )
       : [];
-  const faqs = useMemo(() => vehicleFaqs(v), [v]);
+  const faqs = useMemo(() => vehicleFaqs(v, vehicleSummary(v.slug)!.facts), [v]);
   const subnav = SUBNAV.filter((s) => {
     if (s.id === "highlights") return v.highlights.length > 0;
     if (s.id === "variants") return v.variants.length > 0 || v.colors.length > 0;
@@ -196,9 +225,14 @@ function VehiclePage() {
                 </Link>
               }
             />
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {/* phones: swipe sideways; desktop: 3 across */}
+            <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
               {[...related, ...more].map((x, k) => (
-                <Reveal key={x.slug} delay={k * 80}>
+                <Reveal
+                  key={x.slug}
+                  delay={k * 80}
+                  className="w-[85%] shrink-0 snap-center md:w-auto"
+                >
                   <VehicleCard v={x} />
                 </Reveal>
               ))}
@@ -224,12 +258,17 @@ function VehicleHero({ v, crumbs }: { v: Vehicle; crumbs: { label: string; to?: 
   }, [i, slides.length]);
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
-      <div className="relative h-[78svh] min-h-[560px] max-h-[860px]">
+    <section className="relative isolate text-white">
+      {/* the navy + photo area; the key-spec bar below overlaps its bottom edge */}
+      <div className="relative isolate h-[78svh] min-h-[560px] max-h-[860px] overflow-hidden bg-navy">
         {slides.map((s, k) => (
           <picture key={s.desktop + k}>
-            <source media="(max-width: 767px)" srcSet={s.mobile} />
-            <img
+            <source
+              media="(max-width: 767px)"
+              srcSet={imgSrcSet(s.mobile) ?? s.mobile}
+              sizes="100vw"
+            />
+            <Img
               src={s.desktop}
               alt={k === 0 ? `Ashok Leyland ${v.name}` : ""}
               fetchPriority={k === 0 ? "high" : "low"}
@@ -314,7 +353,7 @@ function VehicleHero({ v, crumbs }: { v: Vehicle; crumbs: { label: string; to?: 
 
       {/* key specs — overlapping glass bar */}
       {v.keySpecs.length > 0 && (
-        <div className="container-x relative z-10 -mt-20 pb-2">
+        <div className="container-x relative z-10 -mt-[4.5rem] md:-mt-20">
           <div
             className={cn(
               "grid overflow-hidden rounded-3xl bg-white text-foreground shadow-lift",
@@ -332,10 +371,10 @@ function VehicleHero({ v, crumbs }: { v: Vehicle; crumbs: { label: string; to?: 
                   "border-border",
                 )}
               >
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                   {s.label}
                 </p>
-                <p className="mt-2 font-display text-2xl font-semibold leading-tight md:text-3xl">
+                <p className="mt-2 font-display text-2xl font-semibold leading-tight xl:text-3xl">
                   {s.value}
                   {s.unit && (
                     <span className="ml-1 text-sm font-medium text-muted-foreground">{s.unit}</span>
@@ -422,7 +461,7 @@ function Overview({ v }: { v: Vehicle }) {
               <span className="text-gradient">ready at {SITE.name}.</span>
             </h2>
             <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
-              Part of Ashok Leyland's {v.categoryLabel.toLowerCase()} line-up
+              Part of Ashok Leyland's {v.categoryLabel} line-up
               {v.variants.length > 1 ? `, available in ${v.variants.length} variants` : ""}. See it,
               drive it and finance it with us — our team will help you match the right configuration
               and body to your work.
@@ -445,8 +484,8 @@ function Overview({ v }: { v: Vehicle }) {
           )}
         </div>
         <Reveal delay={150} className="relative">
-          <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-100 via-white to-transparent" />
-          <img
+          <div className="absolute -inset-3 -z-10 sm:-inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-100 via-white to-transparent" />
+          <Img
             src={v.colors[0]?.image || v.gallery[0] || v.thumb}
             alt={`Ashok Leyland ${v.name}`}
             loading="lazy"
@@ -454,7 +493,7 @@ function Overview({ v }: { v: Vehicle }) {
           />
           <div className="absolute -bottom-6 left-6 right-6 flex items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-lift md:left-10 md:right-auto md:min-w-[320px]">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Ex-showroom from
               </p>
               <p className="font-display text-xl font-semibold">{formatLakh(v.priceFrom)}</p>
@@ -495,10 +534,11 @@ function Highlights({ v }: { v: Vehicle }) {
                 className="group relative overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10"
               >
                 {h.image ? (
-                  <img
+                  <Img
                     src={h.image}
                     alt=""
                     loading="lazy"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                 ) : (
@@ -556,11 +596,12 @@ function Variants({ v }: { v: Vehicle }) {
         <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal className="relative overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-brand-50 via-white to-white p-6 md:p-10">
             {color && (
-              <img
+              <Img
                 key={color.image}
                 src={color.image}
                 alt={`${v.name}${color.name ? ` in ${color.name}` : ""}`}
                 loading="lazy"
+                sizes="(min-width: 1024px) 576px, 100vw"
                 className="mx-auto w-full max-w-xl object-contain animate-in fade-in duration-500"
               />
             )}
@@ -698,19 +739,29 @@ function Gallery({ v }: { v: Vehicle }) {
     <section id="gallery" className="py-20 md:py-28">
       <div className="container-x">
         <SectionHeading eyebrow="Gallery" title={`The ${v.name} up close.`} />
-        <div className="mt-12 grid auto-rows-[220px] gap-4 md:grid-cols-4 md:auto-rows-[240px]">
+        {/* phones: 2 columns, first photo full width; desktop: bento */}
+        <div className="mt-12 grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:auto-rows-[240px] md:gap-4">
           {imgs.slice(0, 5).map((src, k) => (
             <Reveal
               key={src}
               delay={(k % 3) * 70}
-              className={cn(k === 0 && "md:col-span-2 md:row-span-2", k === 3 && "md:col-span-2")}
+              className={cn(
+                k === 0 && "col-span-2 row-span-2 md:row-span-2",
+                k === 3 && "md:col-span-2",
+                // phones: after the big photo they pair up; an odd one out spans the full width
+                k > 0 &&
+                  k === Math.min(imgs.length, 5) - 1 &&
+                  (Math.min(imgs.length, 5) - 1) % 2 === 1 &&
+                  "max-md:col-span-2",
+              )}
             >
               <button
                 onClick={() => setOpen(k)}
                 className="group relative h-full w-full overflow-hidden rounded-3xl bg-muted"
               >
-                <img
+                <Img
                   src={src}
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   alt={`Ashok Leyland ${v.name} — image ${k + 1}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -768,9 +819,10 @@ function Applications({ v }: { v: Vehicle }) {
           className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-muted shadow-lift"
         >
           {imgs.map((src, n) => (
-            <img
+            <Img
               key={src + n}
               src={src}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               alt=""
               loading="lazy"
               className={cn(
@@ -816,7 +868,7 @@ function OwnerVoices({ v }: { v: Vehicle }) {
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
                   {t.image ? (
-                    <img
+                    <Img
                       src={t.image}
                       alt=""
                       loading="lazy"
@@ -868,7 +920,7 @@ function Finance({ v }: { v: Vehicle }) {
               href={waHref(`Hi ${SITE.name}, I'd like details of the Ashok Leyland ${v.name}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-[#128C7E]"
+              className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-[#128C7E]"
             >
               <MessageCircle className="h-4 w-4" /> Or just say hi on WhatsApp
             </a>

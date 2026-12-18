@@ -16,7 +16,8 @@ import {
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
-import { VEHICLES, specValue, type Vehicle } from "@/lib/vehicles";
+import { vehicleBySlug, type Vehicle } from "@/lib/vehicles";
+import { VEHICLE_DATA as VEHICLES, specValue } from "@/lib/vehicle-data";
 import { openAssistant, openEnquiry } from "@/lib/events";
 import { IMG } from "@/data/content";
 import { PageHero, VehicleCard, btn } from "@/components/site/kit";
@@ -339,7 +340,7 @@ function Advisor() {
                   <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     {result.map(({ v, why }) => (
                       <div key={v.slug} className="flex flex-col">
-                        <VehicleCard v={v} compact />
+                        <VehicleCard v={vehicleBySlug(v.slug)!} compact />
                         <ul className="mt-3 space-y-1.5 px-1">
                           {why.map((w) => (
                             <li key={w} className="flex gap-2 text-xs text-muted-foreground">
