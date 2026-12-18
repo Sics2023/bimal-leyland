@@ -12,19 +12,10 @@ The app already does the heavy lifting:
   - `/brand/*`: `public, max-age=604800`
 - **Fonts** are self-hosted (no Google Fonts request).
 
-## One thing the server in front must do: compress the HTML pages
+## HTML pages are compressed by the app itself
 
-The Node server does not compress the HTML it renders (a page is ~175 KB raw, ~23 KB gzipped). If nginx sits in
-front of the app, turn on gzip for proxied responses:
-
-```nginx
-gzip on;
-gzip_proxied any;
-gzip_comp_level 5;
-gzip_min_length 1024;
-gzip_types text/html text/plain text/css application/javascript application/json image/svg+xml;
-```
-
-Keep any existing `Cache-Control` headers the app sends (don't override them for `/assets/` or `/img/`).
+`src/server.ts` gzips every page the Node server renders (a page is ~175 KB raw, ~23 KB gzipped), so no web-server
+change is needed. If nginx sits in front, it passes the compressed response through unchanged; nginx gzip can stay on
+or off. Keep any `Cache-Control` headers the app sends (don't override them for `/assets/` or `/img/`).
 
 Also recommended: serve over HTTP/2 (`listen 443 ssl http2;`) and redirect `www` ↔ non-`www` to one canonical host.
